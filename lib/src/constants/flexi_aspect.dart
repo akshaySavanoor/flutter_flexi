@@ -4,16 +4,16 @@
 /// piece of responsive data changes, improving performance by avoiding
 /// unnecessary rebuilds.
 enum FlexiAspect {
-  /// Listen for changes to the screen width.
+  /// Width, safe width, horizontal scale inputs and design tokens.
   width,
 
-  /// Listen for changes to the screen height.
+  /// Height, safe height and vertical scale inputs.
   height,
 
   /// Listen for changes to the device pixel ratio.
   pixelRatio,
 
-  /// Listen for changes to the semantic breakpoint.
+  /// Semantic breakpoint, orientation and target device.
   breakpoint,
 
   /// Internal aspect used when no explicit aspect is provided.

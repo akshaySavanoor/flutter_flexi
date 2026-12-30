@@ -20,7 +20,6 @@ extension FlexiSafeScaling on num {
   /// )
   /// ```
   double fs(BuildContext context) {
-    // Only works within ResponsiveLayout context which provides target/current dims.
     final responsiveData =
         ResponsiveInheritedModel.of(context, aspect: FlexiAspect.implicit);
 
@@ -34,11 +33,7 @@ extension FlexiSafeScaling on num {
       return this * min(scaleW, scaleH);
     }
 
-    // Fallback: If not in ResponsiveLayout, use Global Width Scaling (.w equivalent)
-    // This is generally safe if we consistently use width scaling for "size".
-    // We delegate to .fw(context) logic but explicitly re-implement for clarity or code reuse.
-    // Ideally we reuse the existing extension logic if available, but let's keep it self-contained.
-
+    // Outside a responsive component, use the minimum design width.
     final flexiData = Flexi.of(context, aspect: FlexiAspect.width);
     // Simple width scaling fallback
     final config = flexiData.deviceTypeConfig;

@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'config_controller.dart';
 import 'screens/dashboard_screen.dart';
@@ -13,16 +13,40 @@ void main() {
   runApp(const FlexiExampleApp());
 }
 
-final configController = FlexiConfigController();
-
-class FlexiExampleApp extends StatelessWidget {
+class FlexiExampleApp extends StatefulWidget {
   const FlexiExampleApp({super.key});
+
+  @override
+  State<FlexiExampleApp> createState() => _FlexiExampleAppState();
+}
+
+class _FlexiExampleAppState extends State<FlexiExampleApp> {
+  final configController = FlexiConfigController();
+
+  @override
+  void dispose() {
+    configController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: configController,
-      builder: (context, _) {
+      child: MaterialApp(
+        title: 'Flexi UI – Responsive Flutter layout demo',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.indigo,
+            brightness: Brightness.light,
+          ),
+          appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
+        ),
+        home: MainShell(controller: configController),
+      ),
+      builder: (context, child) {
         return FlexiConfig(
           showDebugOverlay: configController.showDebugOverlay,
           designMinWidth: configController.designMinWidth,
@@ -33,22 +57,7 @@ class FlexiExampleApp extends StatelessWidget {
           mobileLandscapeBreakpoint: configController.mobileLandscapeBreakpoint,
           tabletLandscapeBreakpoint: configController.tabletLandscapeBreakpoint,
           targetDevice: configController.targetDevice,
-          child: MaterialApp(
-            title: 'Flexi UI Production Example',
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: Colors.indigo,
-                brightness: Brightness.light,
-              ),
-              appBarTheme: const AppBarTheme(
-                centerTitle: true,
-                elevation: 0,
-              ),
-            ),
-            home: const MainShell(),
-          ),
+          child: child!,
         );
       },
     );
@@ -56,7 +65,9 @@ class FlexiExampleApp extends StatelessWidget {
 }
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  const MainShell({super.key, required this.controller});
+
+  final FlexiConfigController controller;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -84,13 +95,19 @@ class _MainShellState extends State<MainShell> {
               setState(() => _selectedIndex = index),
           destinations: const [
             NavigationDestination(
-                icon: Icon(Icons.dashboard), label: 'Dashboard'),
+              icon: Icon(Icons.dashboard),
+              label: 'Dashboard',
+            ),
             NavigationDestination(icon: Icon(Icons.list), label: 'Items'),
             NavigationDestination(icon: Icon(Icons.edit_note), label: 'Form'),
             NavigationDestination(
-                icon: Icon(Icons.auto_awesome), label: 'Showcase'),
+              icon: Icon(Icons.auto_awesome),
+              label: 'Showcase',
+            ),
             NavigationDestination(
-                icon: Icon(Icons.splitscreen), label: 'Split'),
+              icon: Icon(Icons.splitscreen),
+              label: 'Split',
+            ),
           ],
         ),
         floatingActionButton: FloatingActionButton(
@@ -98,8 +115,9 @@ class _MainShellState extends State<MainShell> {
           onPressed: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) =>
-                    SettingsScreen(controller: configController)),
+              builder: (context) =>
+                  SettingsScreen(controller: widget.controller),
+            ),
           ),
           child: const Icon(Icons.settings),
         ),
@@ -120,7 +138,7 @@ class _MainShellState extends State<MainShell> {
                     context,
                     MaterialPageRoute(
                       builder: (context) =>
-                          SettingsScreen(controller: configController),
+                          SettingsScreen(controller: widget.controller),
                     ),
                   ),
                 ),
@@ -130,16 +148,25 @@ class _MainShellState extends State<MainShell> {
                   : NavigationRailLabelType.all,
               destinations: const [
                 NavigationRailDestination(
-                    icon: Icon(Icons.dashboard), label: Text('Dashboard')),
+                  icon: Icon(Icons.dashboard),
+                  label: Text('Dashboard'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.list), label: Text('Inventory')),
+                  icon: Icon(Icons.list),
+                  label: Text('Items'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.edit_note), label: Text('Requests')),
+                  icon: Icon(Icons.edit_note),
+                  label: Text('Form'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.auto_awesome),
-                    label: Text('Kitchen Sink')),
+                  icon: Icon(Icons.auto_awesome),
+                  label: Text('Showcase'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.splitscreen), label: Text('Split View')),
+                  icon: Icon(Icons.splitscreen),
+                  label: Text('Split View'),
+                ),
               ],
             ),
             const VerticalDivider(thickness: 1, width: 1),

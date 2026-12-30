@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ShowcaseScreen extends StatelessWidget {
   const ShowcaseScreen({super.key});
@@ -206,13 +206,13 @@ class _AdaptiveMiscDemo extends StatelessWidget {
           const SizedBox(height: 16),
           const _ScalingRow(
             label: 'Adaptive Nav',
-            desc: 'Pattern logic indicator.',
+            desc: 'Navigation for the current layout.',
             widget: FlexiAdaptiveNav(
-              mobile: Text('📱 Mobile Mode Active',
+              mobile: Text('Mobile navigation',
                   style: TextStyle(fontWeight: FontWeight.bold)),
-              tablet: Text('Tablet Mode Active',
+              tablet: Text('Tablet navigation',
                   style: TextStyle(fontWeight: FontWeight.bold)),
-              desktop: Text('💻 Desktop Mode Active',
+              desktop: Text('Desktop navigation',
                   style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ),

@@ -68,7 +68,7 @@ void main() {
       expect(find.text('Spacing: 200.0'), findsOneWidget);
     });
 
-    testWidgets('applies text scale factor to typography', (tester) async {
+    testWidgets('Text applies the system scale exactly once', (tester) async {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(
@@ -79,15 +79,16 @@ void main() {
             child: Builder(
               builder: (context) {
                 final style = FlexiTextStyles.body(context);
-                return Text('Size: ${style.fontSize}',
-                    textDirection: TextDirection.ltr);
+                return Text('Body',
+                    style: style, textDirection: TextDirection.ltr);
               },
             ),
           ),
         ),
       );
 
-      expect(find.text('Size: 32.0'), findsOneWidget);
+      final text = tester.widget<RichText>(find.byType(RichText));
+      expect(text.textScaler.scale(text.text.style!.fontSize!), 32);
     });
   });
 }

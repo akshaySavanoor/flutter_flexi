@@ -1,369 +1,259 @@
-# Flexi UI 🚀
+# Flexi UI – Responsive layouts for Flutter
 
-**A High-Performance, Type-Safe Flutter Responsive & Adaptive UI Framework**
+`flexi_ui` is a Flutter package for building responsive layouts on mobile, tablet, desktop and web. Switch from a single list to a split view, adapt a grid to the width of a panel, or scale typography smoothly as a window resizes.
 
-[![Pub Version](https://img.shields.io/pub/v/flexi_ui?color=blue)](https://pub.dev/packages/flexi_ui)  
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/akshaySavanoor/flutter_flexi/blob/master/LICENSE)  
-[![Flutter](https://img.shields.io/badge/flutter-framework-blue.svg)](https://flutter.dev)
+[Live demo](https://akshaysavanoor.github.io/flutter_flexi/) · [Package](https://pub.dev/packages/flexi_ui) · [API reference](https://pub.dev/documentation/flexi_ui/latest/) · [Example app](https://github.com/akshaySavanoor/flutter_flexi/tree/HEAD/example) · [Report an issue](https://github.com/akshaySavanoor/flutter_flexi/issues)
 
-[![Live Demo](https://img.shields.io/badge/LIVE-DEMO-00CFE8?style=for-the-badge&logo=flutter&logoColor=white)](https://akshaysavanoor.github.io/flutter_flexi/)
-🌐 **Try Flexi UI Live →**
-[Open Interactive Demo](https://akshaysavanoor.github.io/flutter_flexi/)
+## Install flexi_ui
 
-**Flexi UI** is a production-ready **Flutter responsive framework** designed to help you build scalable, adaptive user interfaces across **mobile, tablet, and desktop**.
-
-Unlike simple scaling utilities, Flexi UI provides a **complete responsive system** with:
-
-- 📐 Screen-based responsive scaling
-- 🧱 Parent-based component scaling
-- 📱 Breakpoint-driven adaptive layouts
-- 🌊 Smooth value interpolation across screen sizes
-- 🎚 Tiered values for mobile, tablet, and desktop
-- 🎨 Built-in design tokens (spacing, typography, icons)
-- ♿ Accessibility helpers
-- 🎞 Adaptive motion durations
-- ⚡ Granular rebuild performance using `InheritedModel`
-
----
-
-# 🚀 Getting Started
-
-### 1️⃣ Install
-
-```yaml
-dependencies:
-  flexi_ui: ^1.2.4
+```sh
+flutter pub add flexi_ui
 ```
 
-### 2️⃣ Wrap Your App with `FlexiConfig`
+The command installs the published release. This README describes the development version, which requires Flutter 3.16+ and Dart 3.2+. The lazy grid and sizing fixes listed in the [changelog](CHANGELOG.md) are pending release.
+
+## Build a responsive Flutter screen
+
+Wrap the app once in `FlexiConfig`. Read responsive values from a descendant's build context. Paste this example into `lib/main.dart` and resize the window or rotate the device.
 
 ```dart
-void main() => runApp(const MyApp());
+import 'package:flexi_ui/flexi_ui.dart';
+import 'package:flutter/widgets.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() => runApp(const FlexiConfig(child: InboxApp()));
+
+class InboxApp extends StatelessWidget {
+  const InboxApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return FlexiConfig(
-      designMinWidth: 360,
-      designMaxWidth: 1440,
-      showDebugOverlay: true,
-      child: const MaterialApp(home: DashboardScreen()),
+    return WidgetsApp(
+      color: const Color(0xFF253653),
+      textStyle: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 16),
+      builder: _buildPage,
+    );
+  }
+
+  static Widget _buildPage(BuildContext context, Widget? child) {
+    const list = Center(child: Text('Messages'));
+    const detail = Center(child: Text('Select a message'));
+    return ColoredBox(
+      color: const Color(0xFF253653),
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(FlexiSpacing.m(context)),
+          child: const FlexiLayout(
+            mobile: list,
+            tablet: Row(
+              children: [
+                SizedBox(width: 240, child: list),
+                Expanded(child: detail),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
 ```
 
-`FlexiConfig` provides screen metrics, scaling logic, breakpoints, and design tokens to your entire widget tree.
+In a Material or Cupertino project, keep your existing app widget. Put `FlexiConfig` above it and use `FlexiLayout` in the page body. The example shows a single list on phones and adds a detail pane on tablets and desktops. Store the selected message above `FlexiLayout` so it survives a layout change.
 
----
+## See how the layout adapts
 
-# ⚡ Most Common Usage
+The example dashboard uses a side rail on wide windows and bottom navigation on phones. [Open the live demo](https://akshaysavanoor.github.io/flutter_flexi/) to resize it yourself.
 
-### Scale spacing and sizes based on screen width
-```dart
-padding: EdgeInsets.all(16.rw(context));
-width: 0.8.w(context);
-```
+![Flutter dashboard with a navigation rail and four metric cards in a wide window](screenshots/dashboard-wide.png)
 
-### Responsive typography
-```dart
-Text("Welcome", style: FlexiTextStyles.h1(context));
-```
+[View the phone layout with a two-column grid](screenshots/dashboard-phone.png)
 
-### Responsive spacing tokens
-```dart
-SizedBox(height: FlexiSpacing.m(context));
-```
+## Choose a layout
 
-### Switch layouts per device
-```dart
-FlexiLayout(
-  mobile: MobileHome(),
-  tablet: TabletHome(),
-  desktop: DesktopHome(),
-);
-```
+| What you need | Start with |
+| --- | --- |
+| Switch between one and two panes | [FlexiLayout](#breakpoints-and-adaptive-navigation) |
+| Change navigation or hide optional controls | [FlexiAdaptiveNav and FlexiVisibility](#breakpoints-and-adaptive-navigation) |
+| Center a form or limit article width | [FlexiMaxWidth](#forms-dialogs-and-split-views) |
+| Fit a card, dialog, sidebar or split view | [Parent constraints](#forms-dialogs-and-split-views) |
+| Lay out dashboard tiles or a long catalog | [Responsive grids](#responsive-grids) |
+| Adjust padding, typography, icons or dimensions | [Sizing](#screen-and-component-sizing) |
+| Handle text scaling, keyboards and hinges | [Accessibility and device features](#accessibility-and-device-features) |
 
-### Scale widgets relative to their parent container
-```dart
-ResponsiveCard(
-  child: Padding(
-    padding: EdgeInsets.all(12.fw(context)),
-    child: Text("Card Content"),
-  ),
-);
-```
+## Breakpoints and adaptive navigation
 
----
+Flexi UI measures the current window in logical pixels. A panel can opt into local measurements. A tall desktop window can use a tablet layout, and a landscape phone can reach the tablet threshold.
 
-# 🧭 Which Scaling Method Should I Use?
+| Orientation | Default width | Breakpoint | FlexiLayout branch |
+| --- | --- | --- | --- |
+| Portrait or square | Below 600 | `mobilePortrait` | `mobile` |
+| Portrait or square | 600 or more | `tablet` | `tablet` |
+| Landscape | Below 768 | `mobileLandscape` | `mobile` |
+| Landscape | 768 to below 1100 | `tablet` | `tablet` |
+| Landscape | 1100 or more | `desktop` | `desktop` |
 
-| Situation | Recommended Tool |
-|----------|------------------|
-| Padding, margins, container width | `.rw(context)` |
-| Heights tied to screen | `.rh(context)` |
-| Full-width elements | `.w(context)` |
-| Smooth font scaling between sizes | `.aw(max, context)` |
-| Different values per device type | `FlexiFluid3` |
-| Border radius | `.fr(context)` |
-| Border thickness | `.fStroke(context)` |
-| Circles & icons (no distortion) | `.fs(context)` |
-| Scaling inside cards/components | `.fw(context) / .fh(context)` |
-| Switching entire layouts | `FlexiLayout` |
+Set `mobilePortraitBreakpoint`, `mobileLandscapeBreakpoint` and `tabletLandscapeBreakpoint` on `FlexiConfig` in strictly increasing order. For a width-only rule independent of orientation, use `context.flexi.screenWidth >= 900`.
 
----
+- `FlexiLayout` and `BreakpointValue<T>` fall back from desktop to tablet to mobile. Only mobile is required.
+- `FlexiAdaptiveNav` uses mobile navigation in portrait and on small landscape screens. Landscape tablets use `tablet` or fall back to `desktop`. Supply complete page shells when switching between a bottom bar and a side rail.
+- `FlexiVisibility(mobile: false, child: filters)` removes the filters from the mobile tree. Keep important state outside the hidden child.
+- `context.flexi.deviceType` reports the configured design target. Use `context.flexi.breakpoint` or `isMobile`, `isTablet` and `isDesktop` for the current layout.
 
-# 📐 Responsive Scaling System
-
-Different UI properties need different scaling behavior.
-
----
-
-## 🖥 Screen-Based Scaling
-**Use when elements should adapt relative to the entire screen size.**
+For a discrete change such as the number of actions on a toolbar, use a typed value.
 
 ```dart
-padding: EdgeInsets.all(16.rw(context));
-height: 200.rh(context);
-width: 0.8.w(context);
+final visibleActions = const BreakpointValue<int>(
+  mobile: 2,
+  tablet: 4,
+  desktop: 6,
+).v(context);
 ```
 
-| Method | What It Does |
-|--------|---------------|
-| `.rw(context)` | Scales a value based on screen width vs design width |
-| `.rh(context)` | Scales based on screen height vs design height |
-| `.w(context)` | Uses a percentage of screen width |
-| `.h(context)` | Uses a percentage of screen height |
+## Forms, dialogs and split views
 
----
+Use `FlexiMaxWidth(maxWidth: 560, child: form)` inside a scrollable page to keep fields readable on wide screens. Use `Expanded` or `SizedBox` to give a pane a finite width.
 
-## 🌊 Smooth Interpolation
-**Use when a value should gradually increase as screen size grows.**
+When a pane needs its own breakpoints, put a nested `FlexiConfig` inside the pane. It uses each bounded parent dimension and falls back to the window for an unbounded axis. A nested config has its own defaults. Pass your custom settings again if they should match the outer config.
 
 ```dart
-fontSize: 18.aw(32, context);
+Widget buildPane(Widget compact, Widget expanded) {
+  return FlexiConfig(
+    useParentConstraints: true,
+    child: FlexiLayout(mobile: compact, tablet: expanded),
+  );
+}
 ```
 
-This means the value scales smoothly between a minimum and maximum based on screen width.
-
-| Method | Purpose |
-|--------|---------|
-| `.aw(max)` | Smooth width-based scaling |
-| `.ah(max)` | Smooth height-based scaling |
-| `Tuple2(a, b).d()` | Diagonal scaling based on screen size |
-
----
-
-## 🎚 Tiered Scaling
-**Use when values should change per device type (mobile/tablet/desktop).**
+When only the contents of a component should scale, use `ResponsiveLayout` or its convenience wrapper `ResponsiveCard`. The target dimensions describe the design. The parent determines the actual size.
 
 ```dart
-const FlexiFluid3(mobile: 14, tablet: 16, desktop: 20).resolve(context);
+Widget buildPreview() {
+  return SizedBox(
+    width: 240,
+    height: 160,
+    child: ResponsiveCard(
+      targetWidth: 360,
+      targetHeight: 240,
+      child: Builder(
+        builder: (context) => Center(
+          child: SizedBox(
+            width: 90.fw(context),
+            height: 60.fh(context),
+            child: const ColoredBox(color: Color(0xFF2563EB)),
+          ),
+        ),
+      ),
+    ),
+  );
+}
 ```
 
-Best for typography, spacing, or layout gaps.
+With those constraints the inner box measures 60 × 40. The `Builder` supplies a context below the card. In the development version, an unbounded axis uses a scale of one. Give the card a finite height if it must scale vertically inside a list.
 
----
+## Responsive grids
 
-## 🎛 Dampened Visual Scaling
-**Use when visual properties should scale gently, not aggressively.**
+Use `FlexiGrid` for a small set of widgets inside a scrolling page. It sizes itself to its contents and disables its own scrolling.
 
 ```dart
-borderRadius: BorderRadius.circular(12.fr(context));
-border: Border.all(width: 1.fStroke(context));
+Widget buildSummary(List<Widget> tiles) {
+  return FlexiGrid(
+    minItemWidth: 180,
+    spacing: 12,
+    childAspectRatio: 1.5,
+    children: tiles,
+  );
+}
 ```
 
-| Method | Purpose |
-|--------|---------|
-| `.fr(context)` | Radius scaling that avoids extreme rounding |
-| `.fStroke(context)` | Border scaling that stays visually thin |
-| `.fs(context)` | Uniform scaling that preserves shape (great for circles) |
+### Long lists and catalogs
 
----
-
-# 🧱 Component-Level Responsiveness
-
-When widgets must scale relative to their **parent container**, not the screen.
-
-## ResponsiveLayout vs ResponsiveCard
-
-`ResponsiveLayout` provides parent-based scaling context.  
-`ResponsiveCard` is a convenience wrapper that uses it internally.
-
-Use **ResponsiveCard** for reusable components.  
-Use **ResponsiveLayout** when you need custom parent scaling control.
+**Pending release.** Use `FlexiSliverGrid` inside a vertical `CustomScrollView` to build tiles as they approach the viewport. Combine it with `SliverPadding`, headers and lists in one scroll view. Put the scroll view in `Expanded` when it is a child of a `Column`.
 
 ```dart
-ResponsiveCard(
-  targetWidth: 300,
-  targetHeight: 400,
-  child: Padding(
-    padding: EdgeInsets.all(12.fw(context)),
-    child: Text("Responsive Card"),
-  ),
-);
+Widget buildCatalog(List<String> products) {
+  return CustomScrollView(
+    slivers: [
+      SliverPadding(
+        padding: const EdgeInsets.all(16),
+        sliver: FlexiSliverGrid(
+          minItemWidth: 180,
+          spacing: 12,
+          itemCount: products.length,
+          itemBuilder: (context, index) => Center(
+            child: Text(products[index], maxLines: 2),
+          ),
+        ),
+      ),
+    ],
+  );
+}
 ```
 
-| Method | Description |
-|--------|-------------|
-| `.fw(context)` | Width relative to parent |
-| `.fh(context)` | Height relative to parent |
+The grid accounts for gaps and keeps one column when the pane is narrower than a tile. The aspect ratio is width divided by height. For variable-height content such as long translated descriptions, consider a list.
 
----
+## Screen and component sizing
 
-## FlexiCircle
+Use normal Flutter constraints for structure. Choose one scaling method for each dimension.
 
-Ensures circular widgets remain circles during scaling.
+| Expression | Meaning |
+| --- | --- |
+| `0.5.w(context)`, `0.25.h(context)` | Half the available screen width or one quarter of its height. The input is a fraction. |
+| `24.rw(context)`, `48.rh(context)` | Scale a design measurement by width or height. |
+| `12.aw(24, context)`, `8.ah(20, context)` | Interpolate between two bounds along one axis. |
+| `24.fw(context)`, `24.fh(context)` | Scale relative to the nearest responsive card or layout. Fall back to the screen design ratio. |
+| `24.fs(context)` | Use the smaller local scale to preserve shape. Outside a card, scale by width relative to the minimum design width. |
+| `12.fr(context)`, `1.fStroke(context)` | Scale corner radii and strokes more slowly than the layout. |
+| `const Tuple2(3, 4).d(context)` | Scale the diagonal length of a design rectangle. |
+
+The default design range is 360 × 480 to 1440 × 1024. Set `designMinWidth`, `designMinHeight`, `designMaxWidth` and `designMaxHeight` on `FlexiConfig` to match your designs. The default `TargetDeviceType.mobilePortrait` uses the minimum dimensions for `rw` and `rh`. The desktop target uses the maximum dimensions.
+
+For a smooth value across three widths, use `FlexiFluid3`. Its default anchors are 360, 768 and 1440. These correspond to the minimum design width, landscape mobile breakpoint and maximum design width. Keep the middle anchor inside the design range.
 
 ```dart
-FlexiCircle(
-  size: 48,
-  child: Icon(Icons.person, size: 20.fs(context)),
-);
+final gutter = const FlexiFluid3(
+  mobile: 12,
+  tablet: 20,
+  desktop: 32,
+).resolve(context);
 ```
 
----
+### Consistent styles
 
-# 🧩 Adaptive Layout Widgets
+| Helper | Available values |
+| --- | --- |
+| `FlexiSpacing.m(context)` | `xs`, `s`, `m`, `l`, `xl`, `xxl` |
+| `FlexiTextStyles.body(context)` | `h1`, `h2`, `h3`, `body`, `small` |
+| `FlexiIconSize.m(context)` | `s`, `m`, `l` |
+| `FlexiMotion.durationShort(context)` | `durationShort`, `durationMedium`, `durationLong` |
 
-## FlexiLayout
-Switch widget trees based on device type.
+Pass `FlexiSpacingConfig`, `FlexiTypographyConfig` and `FlexiIconConfig` to the `spacing`, `typography` and `icons` parameters on `FlexiConfig`. For a circular element, use `FlexiCircle(size: 40, child: avatar)`.
 
-```dart
-FlexiLayout(
-  mobile: MobileHome(),
-  tablet: TabletHome(),
-  desktop: DesktopHome(),
-);
-```
+## Accessibility and device features
 
-## Other Adaptive Widgets
+- **Large text**. Let text wrap and allow controls to grow. The development version returns base font sizes from `FlexiTextStyles`. Flutter's `Text` applies the system scale. Pass `MediaQuery.textScalerOf(context)` explicitly to a custom `TextPainter`. Limit `FlexiTextClamp` to individual elements where a cap is justified.
+- **Touch and keyboard**. `FlexiMinTapTarget` reserves 48 × 48 by default. Put an opaque gesture detector outside it to include the padding in hit testing. Prefer standard buttons for built-in focus, semantics and keyboard activation.
+- **Insets and keyboards**. Use `SafeArea` for cutouts, a scrollable form for small windows, and `MediaQuery.viewInsetsOf(context).bottom` for custom keyboard-aware panels. Avoid applying the same inset twice.
+- **Foldables**. Use Flutter's `DisplayFeatureSubScreen` to select a region around a hinge, then measure that region with `useParentConstraints`. A breakpoint alone cannot locate a hinge.
+- **Platform conventions**. Choose Material or Cupertino controls, pointer interactions, focus order and shortcuts in the app. Respect reduced motion with `MediaQuery.disableAnimationsOf(context)`. Use directional padding and alignment for right-to-left languages.
 
-| Widget | Purpose |
-|-------|---------|
-| `FlexiGrid` | Automatically adjusts grid columns based on width |
-| `FlexiMaxWidth` | Prevents content from stretching too wide |
-| `FlexiVisibility` | Show/hide widgets per breakpoint |
-| `FlexiAdaptiveNav` | Switch navigation patterns per device |
+## Rebuilds and troubleshooting
 
----
+Read values close to the widget that uses them. `context.flexi.screenWidth`, `screenHeight`, `screenSize`, `orientation` and `devicePixelRatio` subscribe to the corresponding layout data.
 
-# 🎨 Built-In Design Tokens
+| Symptom | What to check |
+| --- | --- |
+| `FlexiConfig not found` | Read from a descendant. Use a `Builder` when creating the config and reading its values in one widget. |
+| A value stays unchanged after resizing | Use a context helper or `Flexi.of(context, aspect: FlexiAspect.width)`. An unqualified `Flexi.of(context)` does not subscribe to updates by default. |
+| Too many rebuilds | Keep `allowImplicitRebuilds` off. Avoid `FlexiConfig.of(context)` when only one measurement is needed. Reuse constant children and configuration objects. |
+| A card follows the whole window | Use `fw` and `fh` below a `ResponsiveLayout`, or use a nested config for local breakpoints. |
+| A screen overflows | Check constraints, text scale and translations. Use `Flexible`, `Wrap` or scrolling where content needs more space. |
 
-Flexi UI includes responsive design tokens.
+Set `showDebugOverlay: true` on `FlexiConfig` to inspect size, orientation, breakpoint, scale and pixel ratio in debug or profile mode. Test your layouts just below and above each threshold, in split screen, with large text and with the keyboard open.
 
-### Typography
-```dart
-Text("Title", style: FlexiTextStyles.h1(context));
-```
+## Examples and support
 
-### Spacing
-```dart
-Padding(padding: EdgeInsets.all(FlexiSpacing.m(context)));
-```
+The [included example](example/README.md) contains a dashboard, list and detail views, a form, split panes and a settings playground. It requires Flutter 3.47+ and Dart 3.13+. The [standalone demo](https://github.com/akshaySavanoor/Flexi-UI-Demo) is maintained separately.
 
-### Icons
-```dart
-Icon(Icons.settings, size: FlexiIconSize.m(context));
-```
+When reporting a layout issue, include the Flutter version, window and parent dimensions, text scale and a minimal widget tree that reproduces it.
 
-These tokens adapt automatically across mobile, tablet, and desktop.
-
----
-
-# 🎞 Motion & Accessibility
-
-## Adaptive Motion Durations
-
-```dart
-duration: FlexiMotion.durationMedium(context);
-```
-
-Use `FlexiMotion` instead of hardcoded durations so animations feel natural on all devices.
-
-## Accessibility Helpers
-
-| Widget | Purpose |
-|--------|---------|
-| `FlexiMinTapTarget` | Ensures minimum 48×48 tap areas |
-| `FlexiTextClamp` | Prevents layout breakage from extreme text scaling |
-
----
-
-# 📊 Breakpoints
-
-| Breakpoint | Device Type |
-|-----------|-------------|
-| mobilePortrait | Phone portrait |
-| mobileLandscape | Phone landscape |
-| tablet | Tablet |
-| desktop | Desktop |
-
-```dart
-BreakpointValue<int>(mobile: 1, tablet: 2, desktop: 4).v(context);
-```
-
----
-
-# ⚙ Configuration
-
-```dart
-FlexiConfig(
-  designMinWidth: 360,
-  designMaxWidth: 1440,
-  designMinHeight: 480,
-  designMaxHeight: 1024,
-  mobilePortraitBreakpoint: 600,
-  mobileLandscapeBreakpoint: 768,
-  tabletLandscapeBreakpoint: 1100,
-)
-```
-
-### Advanced Flags
-
-| Flag | Description |
-|------|-------------|
-| `useParentConstraints` | Scale relative to parent layout instead of screen |
-| `allowImplicitRebuilds` | Allow rebuilds without specifying aspects (less efficient) |
-
----
-
-# ⚡ Performance Model
-
-Flexi UI uses **InheritedModel aspect scoping**.  
-Widgets rebuild **only when the responsive data they use changes**, ensuring excellent performance even in large apps.
-
----
-
-# ❗ Troubleshooting
-
-**FlexiConfig not found** → Wrap your root widget with `FlexiConfig`  
-**Circle distortion** → Use `.fs(context)` or `FlexiCircle`  
-**Unbounded constraints** → Use `FlexiMaxWidth`
-
----
-
-# 🔍 Debug Overlay
-
-```dart
-FlexiConfig(showDebugOverlay: true)
-```
-
-Displays live screen metrics during development.
-
----
-
-# 📱 Example App
-
-The `/example` folder demonstrates dashboards, grids, forms, and responsive scaling in action.
-
----
-
-# 🤝 Support & Contributions
-
-- Issues: https://github.com/akshaySavanoor/flutter_flexi/issues
-- PRs welcome
-
-Made with ❤️ for the Flutter community
+[MIT license](LICENSE)

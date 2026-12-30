@@ -1,135 +1,116 @@
+# Changelog
+
+## Unreleased
+
+### Upgrade notes
+
+- The library requires Flutter 3.16 or later and Dart 3.2 or later for the text scaling APIs.
+- `FlexiTextStyles` now returns base font sizes. Flutter's `Text` applies the system scale once. If you read `fontSize` for custom painting, pass the current `TextScaler` to your text layout code.
+- `FlexiGrid` includes spacing when calculating how many columns fit. Grids with nonzero spacing may show fewer columns at the same width.
+- On an unbounded axis, `ResponsiveLayout` and `ResponsiveCard` use the target dimension, giving that axis a scale of one. Nested `FlexiConfig` instances retain the bounded dimension and use the window size for the other.
+
+### Added
+
+- Added phone and desktop screenshots to the package listing and updated the web demo title, description and link previews.
+- `FlexiSliverGrid` builds tiles on demand inside a vertical `CustomScrollView`. It adapts to the available width after padding and supports keyed children that change order.
+- The README now includes a runnable example and guidance for split views, forms, grids, foldables and accessibility.
+
+### Fixed
+
+- Size helpers now update when design dimensions, target device, safe padding or card targets change without a window resize.
+- Orientation and navigation update when only the window height changes. Wide portrait layouts consistently use the tablet breakpoint.
+- Spacing, icon and typography helpers respond to token changes. Height-only changes no longer rebuild icon consumers.
+- `FlexiConfig` listens to specific window measurements to avoid unnecessary updates.
+- Local build caches and generated environment files are excluded from package archives.
+
+### Example app
+
+- Migrated to `material_ui`. The example requires Flutter 3.47 or later and Dart 3.13 or later.
+- Updated the Android build to Gradle 9.9.4, Android Gradle Plugin 9.3.1 and Java 17 with built-in Kotlin.
+- Fixed a narrow dashboard overflow, disposed the settings controller on unmount and prevented invalid breakpoint combinations.
+- Removed the web app's portrait orientation preference.
+
 ## 1.2.4
 
-- Improved README with live demo section
-- Added clear interactive demo link
-- Minor documentation refinements
+- Added the live demo link to the README.
 
 ## 1.2.3
 
-### Interactive Framework Playground
-- **FlexiConfig Controller**: Introduced a centralized controller for dynamic, real-time adjustments to design anchors, breakpoints, and targeting strategies.
-- **Enhanced Settings Experience**: Completely redesigned the settings screen into a high-fidelity "Playground" with detailed parameter descriptions and safety validation logic (cautions).
-- **Split Screen Showcase**: Added a new interactive split-view example demonstrating per-panel responsiveness using `FlexiConfig(useParentConstraints: true)`.
-- **Enterprise Standards Audit**: Comprehensive professional documentation across example components and simplified developer comments into production-ready API docs.
+- Added a settings playground for design dimensions, breakpoints and the debug overlay.
+- Added a split-view example with independent constraints for each pane.
+- Updated the example documentation.
 
-### Documentation
-- Updated README and in-code documentation to reflect v1.2.3 capabilities.
+## 1.2.2
 
----
-
-### 1.2.2 
-
-### README & Documentation Update
-- Major README rewrite for better developer experience and clarity
-- Added practical usage examples and scaling decision guidance
-- Clear explanations for layout widgets, scaling methods, design tokens, motion, and accessibility helpers
-- Expanded configuration documentation (useParentConstraints, allowImplicitRebuilds)
-- Improved structure and SEO for easier discoverability
-- Documentation-only release. No API or behavior changes.
-
----
+- Expanded the README with examples for scaling, adaptive widgets, design tokens, accessibility and configuration. No API changes.
 
 ## 1.2.1
 
-### Documentation Updates
-- Complete README overhaul for clarity and SEO
-- Added API quick reference for scaling extensions
-- Documented parent-based responsiveness (ResponsiveLayout, ResponsiveCard)
-- Added design token documentation (Typography, Spacing, Icons)
-- Documented visual scaling helpers (.fr, .fStroke, .fs)
-- Expanded layout & adaptive components section
-- Added configuration guidance, best practices, and troubleshooting
-- Improved performance model explanation
+- Documented the sizing extensions, parent-based layouts, visual scaling, design tokens, rebuild behavior and troubleshooting.
 
-## 1.2.0 (Production Hardening & Elite Example)
+## 1.2.0
 
-### 🛠 Hardening & Reliability
-- **FlexiGrid Stability**: Refactored `FlexiGrid` to consistently use grid-based logic even in unconstrained contexts (dialogs, scroll views). Removed `Wrap` fallback for more predictable layouts.
-- **Infinite Width Safety**: Implemented `safeWidth` calculation in `FlexiGrid` using screen fallbacks when parent constraints are infinite.
-- **FlexiHelper Expansion**: Added `orientation`, `devicePixelRatio`, `screenWidth`, and `screenHeight` to `context.flexi` for improved developer experience.
-- **Fluid Math Safety**: Added `max(1.0, divisor)` to linear interpolation methods to prevent `DivisionByZero` errors in extreme edge cases.
+- Kept `FlexiGrid` on a grid layout when the available width is unbounded. It uses the window width as a fallback.
+- Added orientation, pixel ratio, width and height getters to `context.flexi`.
+- Guarded interpolation against division by zero.
+- Added dashboard, list-detail, form and diagnostics examples and tests for scoped rebuilds.
 
-### Production Example App
-- **Project Overhaul**: Replaced the single-file demo with a realistic, multi-screen example application using production UI patterns.
-- **Screen Showcase**: Added Dashboard, List-Detail (Split-Pane), Responsive Form, and Diagnostics screens.
-- **Performance Audit**: Verified `InheritedModel` scoping with automated rebuild tracking tests.
+## 1.1.0
 
-### Documentation
-- **Production Guide**: Rewrote `README.md` with a focus on production best practices and enterprise-grade implementation patterns.
+### Breaking changes
 
-## 1.1.0 (DX & DevTools Update)
+- `Flexi.of` and `FlexiInheritedWidget.of` accept `FlexiAspect` values in place of strings.
+- Calls without an aspect no longer subscribe to updates by default. Use a context helper, specify an aspect or enable `allowImplicitRebuilds`.
 
-### New Features
-- **Semantic Breakpoints**: Introduced the `FlexiBreakpoint` enum (`phonePortrait`, `phoneLandscape`, `tablet`, `desktop`) for intuitive responsive logic.
-- **Nested Responsive Support**: Added `useParentConstraints` to `FlexiConfig`, enabling component-level scaling based on container constraints.
-- **Developer Tools**: Added `FlexiDebugOverlay` for real-time visualization of screen metrics, breakpoints, and orientations.
-- **Semantic Helpers**: Added `context.flexi` extension (`breakpoint`, `screenSize`, `deviceType`) for cleaner access to data.
-- **Type-Safe Aspects**: Replaced aspect strings with the `FlexiAspect` enum for improved DX and typo prevention.
+### Added
 
-### Performance & Correctness
-- **Strict Aspect Mode**: Enforced granular rebuilds. Widgets won't rebuild unless they subscribe to a specific `FlexiAspect`.
-- **Implicit Rebuild Escape Hatch**: Added `allowImplicitRebuilds` flag to `FlexiConfig` for backward compatibility.
-- **Intelligent Orientation**: Refactored orientation logic to be derived from local dimensions, fixing issues in nested/split-screen layouts.
-- **Zero-Warning Architecture**: Refactored all internal helpers and extensions to use explicit aspects, eliminating console noise.
-
-### ⚠️ Breaking Changes
-- `Flexi.of(context)` and `FlexiInheritedWidget.of(context)` now require a `FlexiAspect` enum instead of a `String`.
-- By default, `Flexi.of(context)` without an aspect will NOT trigger a rebuild. Use `context.flexi.breakpoint` or specify an aspect to receive updates.
-
----
+- Added `FlexiBreakpoint`, `context.flexi` and a debug overlay for inspecting responsive values.
+- Added `useParentConstraints` to derive size and orientation from a local container.
 
 ## 1.0.0
 
-### ⚠️ Breaking Changes
-- Migrated to a high-performance `InheritedModel` architecture.
-- Removed legacy static `ScreenAdaptiveConfig` and `ResponsiveCardConfig` singletons.
+### Breaking changes
 
-### New Features
-- **Fluid Scaling**: Added `.aw(max, context)` and `.ah(max, context)` extensions to scale values proportionally between design sizes.
-- **Granular Performance**: Width/height aspect-based rebuilds using `InheritedModel`.
-- **BreakpointValue<T>**: Utility for discrete, step-based responsiveness (Mobile / Tablet / Desktop).
-- **DPR Awareness**: Automatic scaling based on device pixel ratio.
-- **Const Constructors**: Full `const` support across responsive widgets.
+- Replaced the static `ScreenAdaptiveConfig` and `ResponsiveCardConfig` singletons with an `InheritedModel` and scoped dependencies.
 
-### Improvements
+### Added
+
+- Added fluid width and height interpolation, `BreakpointValue<T>`, pixel ratio support and constant constructors.
 - Restored and documented `DeviceTypeConfig` and `ScreenInfo`.
-- Removed `LayoutBuilder` dependency in core scaling to reduce render overhead.
-
----
+- Removed the core scaling dependency on `LayoutBuilder`.
 
 ## 0.1.0
 
-- Initial responsive widget system
-- Adaptive text scaling
-- Device-specific layout handling
-- Orientation responsiveness
-- Responsive card configuration
-
----
+- Introduced responsive widgets, adaptive text sizing, orientation handling and responsive card configuration.
 
 ## 0.0.9
-- Import optimization for `screen_adaptive_config_provider`
+
+- Simplified imports in `screen_adaptive_config_provider`.
 
 ## 0.0.8
-- Updated `screen_adaptive_config`
+
+- Updated `screen_adaptive_config`.
 
 ## 0.0.7
-- Feature demo added
+
+- Added a feature demo.
 
 ## 0.0.6
-- Import optimizations
+
+- Simplified imports.
 
 ## 0.0.5
-- Updated `tuple` dependency
-- Improved example app
+
+- Updated the `tuple` dependency and example app.
 
 ## 0.0.4
-- README update
+
+- Updated the README.
 
 ## 0.0.3
-- Formatting fixes
+
+- Fixed formatting.
 
 ## 0.0.2
-- Documentation improvements
-- README update
-- pubspec update
+
+- Updated the documentation, README and package metadata.

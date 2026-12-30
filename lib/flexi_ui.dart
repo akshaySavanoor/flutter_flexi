@@ -1,3 +1,8 @@
+/// Responsive layouts, adaptive grids and fluid sizing for Flutter.
+///
+/// Place [FlexiConfig] above your app and use [FlexiLayout] to select a page
+/// for the available space. Use [ResponsiveLayout] to size individual components
+/// and [FlexiSliverGrid] for a scrolling collection.
 library flexi_ui;
 
 export 'package:tuple/tuple.dart';

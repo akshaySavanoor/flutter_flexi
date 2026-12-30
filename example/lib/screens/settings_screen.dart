@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config_controller.dart';
 
@@ -167,7 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: c.toggleDebugOverlay,
               ),
               const SizedBox(height: 32),
-              _MetricSummary(flexi: Flexi.of(context)),
+              _MetricSummary(flexi: FlexiConfig.of(context).data),
             ],
           ),
           bottomNavigationBar: _ApplyResetBar(

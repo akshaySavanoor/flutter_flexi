@@ -33,11 +33,13 @@ class ResponsiveInheritedModel extends InheritedModel<FlexiAspect> {
     Set<FlexiAspect> dependencies,
   ) {
     if (dependencies.contains(FlexiAspect.width) &&
-        data.currentParentWidth != oldWidget.data.currentParentWidth) {
+        (data.currentParentWidth != oldWidget.data.currentParentWidth ||
+            data.targetParentWidth != oldWidget.data.targetParentWidth)) {
       return true;
     }
     if (dependencies.contains(FlexiAspect.height) &&
-        data.currentParentHeight != oldWidget.data.currentParentHeight) {
+        (data.currentParentHeight != oldWidget.data.currentParentHeight ||
+            data.targetParentHeight != oldWidget.data.targetParentHeight)) {
       return true;
     }
     // If no specific aspect is requested, rebuild on any data change

@@ -117,6 +117,7 @@ class DeviceTypeConfig {
 
   /// Returns `true` if the device screen width meets or exceeds the desktop breakpoint.
   bool get isDesktop =>
+      screenInfo.orientation == Orientation.landscape &&
       screenInfo.width >= screenInfo.tabletLandscapeBreakpoint;
 
   @override
@@ -126,6 +127,8 @@ class DeviceTypeConfig {
         other.screenInfo == screenInfo &&
         other.designMinWidth == designMinWidth &&
         other.designMaxWidth == designMaxWidth &&
+        other.designMinHeight == designMinHeight &&
+        other.designMaxHeight == designMaxHeight &&
         other.targetDeviceType == targetDeviceType;
   }
 
@@ -134,6 +137,8 @@ class DeviceTypeConfig {
         screenInfo,
         designMinWidth,
         designMaxWidth,
+        designMinHeight,
+        designMaxHeight,
         targetDeviceType,
       );
 }

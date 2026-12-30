@@ -60,6 +60,11 @@ class ScreenAdaptiveData {
         other.screenHeight == screenHeight &&
         other.orientation == orientation &&
         other.devicePixelRatio == devicePixelRatio &&
+        other.blockSizeHorizontal == blockSizeHorizontal &&
+        other.blockSizeVertical == blockSizeVertical &&
+        other.safeBlockHorizontal == safeBlockHorizontal &&
+        other.safeBlockVertical == safeBlockVertical &&
+        other.deviceTypeConfig == deviceTypeConfig &&
         other.breakpoint == breakpoint;
   }
 
@@ -69,6 +74,11 @@ class ScreenAdaptiveData {
         screenHeight,
         orientation,
         devicePixelRatio,
+        blockSizeHorizontal,
+        blockSizeVertical,
+        safeBlockHorizontal,
+        safeBlockVertical,
+        deviceTypeConfig,
         breakpoint,
       );
 }

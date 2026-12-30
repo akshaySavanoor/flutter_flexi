@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -26,10 +26,7 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   const _HeroBanner(),
                   SizedBox(height: FlexiSpacing.l(context)),
-                  Text(
-                    'Key Metrics',
-                    style: FlexiTextStyles.h2(context),
-                  ),
+                  Text('Key Metrics', style: FlexiTextStyles.h2(context)),
                   SizedBox(height: FlexiSpacing.s(context)),
                   const _MetricsGrid(),
                   SizedBox(height: FlexiSpacing.xl(context)),
@@ -76,7 +73,7 @@ class _HeroBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Welcome back, Admin',
+            'Flexi UI dashboard',
             style: TextStyle(
               color: Colors.white,
               fontSize: titleSize,
@@ -85,7 +82,7 @@ class _HeroBanner extends StatelessWidget {
           ),
           SizedBox(height: FlexiSpacing.xs(context)),
           Text(
-            'Your enterprise dashboard is ready for review. System health is optimal.',
+            'Resize the window to see the grid and navigation adapt.',
             style: TextStyle(
               color: Colors.white.withAlpha(200),
               fontSize: 16.rw(context).clamp(14, 20),
@@ -103,9 +100,9 @@ class _MetricsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FlexiGrid(
-      minItemWidth: 160.rw(context).clamp(140, 220),
+      minItemWidth: 150.aw(220, context),
       spacing: FlexiSpacing.m(context),
-      childAspectRatio: 1.4,
+      childAspectRatio: context.flexi.isMobile ? 1.05 : 1.4,
       children: const [
         _MetricItem(
           label: 'Revenue',
@@ -175,16 +172,13 @@ class _MetricItem extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 20.w(context).clamp(18, 28),
+                  fontSize: 18.aw(28, context),
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
                 label,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
               ),
             ],
           ),
@@ -213,36 +207,46 @@ class _PerformanceCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Conversion Rate',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
-                Text('+12.5%',
-                    style: TextStyle(
-                        color: Colors.green.shade700,
-                        fontWeight: FontWeight.bold)),
+                const Expanded(
+                  child: Text(
+                    'Conversion Rate',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                Text(
+                  '+12.5%',
+                  style: TextStyle(
+                    color: Colors.green.shade700,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
-            const Spacer(),
+            const SizedBox(height: 8),
             // Mock chart
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List.generate(7, (index) {
-                final height = (index + 2) * 20.0;
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: List.generate(7, (index) {
+                  final height = (index + 2) * 20.0;
 
-                return Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 4.rw(context).clamp(2, 6)),
-                    child: Container(
-                      height: height.rh(context).clamp(40, 180),
-                      decoration: BoxDecoration(
-                        color: Colors.indigo.withAlpha(100 + (index * 20)),
-                        borderRadius: BorderRadius.circular(4),
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 4.rw(context).clamp(2, 6),
+                      ),
+                      child: Container(
+                        height: height.rh(context).clamp(40, 180),
+                        decoration: BoxDecoration(
+                          color: Colors.indigo.withAlpha(100 + (index * 20)),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ),
-                  ),
-                );
-              }),
-            )
+                  );
+                }),
+              ),
+            ),
           ],
         ),
       ),

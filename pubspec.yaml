@@ -1,14 +1,14 @@
 name: flexi_ui
-description: A high-performance Flutter responsive UI framework with type-safe breakpoints, fluid scaling, and component-level adaptive layouts.
+description: Responsive layouts for Flutter with adaptive grids, configurable breakpoints and fluid typography for mobile, tablet, desktop and web.
 version: 1.2.4
 homepage: https://github.com/akshaySavanoor/flutter_flexi
 repository: https://github.com/akshaySavanoor/flutter_flexi
 issue_tracker: https://github.com/akshaySavanoor/flutter_flexi/issues
-documentation: https://github.com/akshaySavanoor/flutter_flexi#readme
+documentation: https://pub.dev/documentation/flexi_ui/latest/
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.10.0"
+  sdk: ">=3.2.0 <4.0.0"
+  flutter: ">=3.16.0"
 
 dependencies:
   flutter:
@@ -22,7 +22,13 @@ dev_dependencies:
 
 topics:
   - responsive
+  - responsive-layout
   - adaptive-ui
-  - flutter-layout
-  - design-system
   - breakpoints
+  - grid
+
+screenshots:
+  - description: Flutter dashboard with side navigation and four metric cards in a wide window.
+    path: screenshots/dashboard-wide.png
+  - description: The same dashboard on a phone with bottom navigation and a two-column grid.
+    path: screenshots/dashboard-phone.png

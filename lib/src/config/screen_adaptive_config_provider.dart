@@ -6,14 +6,14 @@ import '../../flexi_ui.dart';
 
 /// Provides extension methods for adapting sizes based on screen dimensions.
 extension SizeExtension on num {
-  /// Calculates width based on a percentage of the screen width using context.
+  /// Multiplies the configured width by this fraction. Use 0.5 for half.
   double w(BuildContext context) {
     final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
     if (data == null) throw Exception('FlexiConfig not found in context.');
     return this * data.screenWidth;
   }
 
-  /// Calculates height based on a percentage of the screen height using context.
+  /// Multiplies the configured height by this fraction. Use 0.5 for half.
   double h(BuildContext context) {
     final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
     if (data == null) throw Exception('FlexiConfig not found in context.');
@@ -60,7 +60,7 @@ extension SizeExtension on num {
 /// Use this for continuous (fluid) scaling between two values based on screen width.
 extension AdaptiveWidthExtension on Tuple2<num, num> {
   /// Linearly interpolates between [item1] and [item2] based on the current
-  /// screen width relative to the design width range ([designMinWidth] to [designMaxWidth]).
+  /// screen width relative to the design width range ([FlexiConfig.designMinWidth] to [FlexiConfig.designMaxWidth]).
   ///
   /// Useful for "Fluid Typography", spacing, or any dimension that should grow proportionally.
   /// Subscribes only to width changes for maximum performance.
@@ -114,7 +114,7 @@ extension AdaptiveWidthExtension on Tuple2<num, num> {
 /// Use this for continuous (fluid) scaling between two values based on screen height.
 extension AdaptiveHeightExtension on Tuple2<num, num> {
   /// Linearly interpolates between [item1] and [item2] based on the current
-  /// screen height relative to the design height range ([designMinHeight] to [designMaxHeight]).
+  /// screen height relative to the design height range ([FlexiConfig.designMinHeight] to [FlexiConfig.designMaxHeight]).
   ///
   /// Subscribes only to height changes for maximum performance.
   double ah(BuildContext context) {

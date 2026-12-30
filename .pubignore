@@ -10,3 +10,20 @@ example/**/gradle-wrapper.jar
 # Ignore local test logs
 tap_target_test.log
 test_output.log
+example/**/Generated.xcconfig
+example/**/flutter_export_environment.sh
+.github/
+AUDIT.md
+
+# Pub uses this file in place of the root .gitignore.
+build/
+.dart_tool/
+coverage/
+.gradle/
+*.dill
+*.jks
+*.keystore
+key.properties
+*.heapsnapshot
+*.devtools
+*.log

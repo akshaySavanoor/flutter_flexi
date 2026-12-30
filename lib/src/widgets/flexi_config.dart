@@ -16,7 +16,8 @@ import 'flexi_debug_overlay.dart';
 /// and provides granular rebuilds via the 'width', 'height', 'pixelRatio', and 'breakpoint' aspects.
 class FlexiConfig extends StatelessWidget {
   static FlexiInheritedWidget of(BuildContext context) {
-    final widget = context.dependOnInheritedWidgetOfExactType<FlexiInheritedWidget>();
+    final widget =
+        context.dependOnInheritedWidgetOfExactType<FlexiInheritedWidget>();
     if (widget == null) {
       throw FlutterError(
           'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
@@ -39,13 +40,13 @@ class FlexiConfig extends StatelessWidget {
   /// The maximum height used during the design phase (default: 1024).
   final double designMaxHeight;
 
-  /// The breakpoint below which a device in portrait mode is considered a phone (default: 480).
+  /// The breakpoint below which a device in portrait mode is considered a phone (default: 600).
   final double mobilePortraitBreakpoint;
 
   /// The breakpoint below which a device in landscape mode is considered a phone (default: 768).
   final double mobileLandscapeBreakpoint;
 
-  /// The breakpoint above which a device in landscape mode is considered a desktop (default: 1024).
+  /// The breakpoint above which a device in landscape mode is considered a desktop (default: 1100).
   final double tabletLandscapeBreakpoint;
 
   /// The primary device type this application was designed for.
@@ -62,7 +63,7 @@ class FlexiConfig extends StatelessWidget {
 
   /// If `true`, displays a debug overlay with screen metrics.
   ///
-  /// This overlay is only visible in debug mode.
+  /// This overlay is visible in debug and profile modes.
   /// Defaults to `false`.
   final bool showDebugOverlay;
 
@@ -70,7 +71,7 @@ class FlexiConfig extends StatelessWidget {
   ///
   /// **Performance Warning**: Setting this to `true` may cause unnecessary rebuilds
   /// when *any* aspect of the responsive data changes. It is strictly recommended
-  /// to set this to `false` and always specify aspects (e.g., `Flexi.of(context, aspect: 'width')`).
+  /// to set this to `false` and always specify aspects (e.g., `Flexi.of(context, aspect: FlexiAspect.width)`).
   ///
   /// Defaults to `false`.
   final bool allowImplicitRebuilds;
@@ -108,29 +109,21 @@ class FlexiConfig extends StatelessWidget {
     if (useParentConstraints) {
       return LayoutBuilder(
         builder: (context, constraints) {
-          // If constraints are unbounded (e.g., inside a ScrollView), fallback to MediaQuery.
-          if (constraints.maxWidth.isInfinite ||
-              constraints.maxHeight.isInfinite) {
-            return _buildWithMediaQuery(context);
-          }
           return _buildWithDimensions(
             context,
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
+            width: constraints.hasBoundedWidth
+                ? constraints.maxWidth
+                : MediaQuery.sizeOf(context).width,
+            height: constraints.hasBoundedHeight
+                ? constraints.maxHeight
+                : MediaQuery.sizeOf(context).height,
           );
         },
       );
     }
-    return _buildWithMediaQuery(context);
-  }
-
-  Widget _buildWithMediaQuery(BuildContext context) {
-    final mediaQueryData = MediaQuery.of(context);
-    return _buildWithDimensions(
-      context,
-      width: mediaQueryData.size.width,
-      height: mediaQueryData.size.height,
-    );
+    final size = MediaQuery.sizeOf(context);
+    return _buildWithDimensions(context,
+        width: size.width, height: size.height);
   }
 
   Widget _buildWithDimensions(
@@ -138,22 +131,23 @@ class FlexiConfig extends StatelessWidget {
     required double width,
     required double height,
   }) {
-    // Audit Safeties
+    assert(designMinHeight > 0 && designMaxHeight >= designMinHeight);
     assert(designMinWidth > 0, 'designMinWidth must be greater than zero');
-    assert(designMaxWidth >= designMinWidth, 'designMaxWidth must be >= designMinWidth');
-    assert(mobilePortraitBreakpoint > 0, 'mobilePortraitBreakpoint must be > 0');
-    assert(mobilePortraitBreakpoint < mobileLandscapeBreakpoint, 
-           'mobilePortraitBreakpoint must be < mobileLandscapeBreakpoint');
-    assert(mobileLandscapeBreakpoint < tabletLandscapeBreakpoint, 
-           'mobileLandscapeBreakpoint must be < tabletLandscapeBreakpoint');
+    assert(designMaxWidth >= designMinWidth,
+        'designMaxWidth must be >= designMinWidth');
+    assert(
+        mobilePortraitBreakpoint > 0, 'mobilePortraitBreakpoint must be > 0');
+    assert(mobilePortraitBreakpoint < mobileLandscapeBreakpoint,
+        'mobilePortraitBreakpoint must be < mobileLandscapeBreakpoint');
+    assert(mobileLandscapeBreakpoint < tabletLandscapeBreakpoint,
+        'mobileLandscapeBreakpoint must be < tabletLandscapeBreakpoint');
 
-    final mediaQueryData = MediaQuery.of(context);
+    final padding = MediaQuery.paddingOf(context);
     // Derive orientation from current dimensions for better support in nested layouts
     final orientation =
         width > height ? Orientation.landscape : Orientation.portrait;
-    final devicePixelRatio = mediaQueryData.devicePixelRatio;
+    final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
 
-    // Determine Breakpoint logic (simplified for brevity, ensuring standard categorization)
     FlexiBreakpoint breakpoint;
     if (orientation == Orientation.portrait) {
       breakpoint = width < mobilePortraitBreakpoint
@@ -189,12 +183,12 @@ class FlexiConfig extends StatelessWidget {
 
     final blockSizeHorizontal = width / 100;
     final blockSizeVertical = height / 100;
-    final safeAreaHorizontal =
-        mediaQueryData.padding.left + mediaQueryData.padding.right;
-    final safeAreaVertical =
-        mediaQueryData.padding.top + mediaQueryData.padding.bottom;
-    final safeBlockHorizontal = (width - safeAreaHorizontal) / 100;
-    final safeBlockVertical = (height - safeAreaVertical) / 100;
+    final safeAreaHorizontal = padding.horizontal;
+    final safeAreaVertical = padding.vertical;
+    final safeBlockHorizontal =
+        (width - safeAreaHorizontal).clamp(0.0, width) / 100;
+    final safeBlockVertical =
+        (height - safeAreaVertical).clamp(0.0, height) / 100;
 
     final data = ScreenAdaptiveData(
       screenWidth: width,
@@ -254,10 +248,11 @@ class FlexiInheritedWidget extends InheritedModel<FlexiAspect> {
 
   @override
   bool updateShouldNotify(FlexiInheritedWidget oldWidget) {
-    return data != oldWidget.data ||
-           spacing != oldWidget.spacing ||
-           typography != oldWidget.typography ||
-           icons != oldWidget.icons;
+    return allowImplicitRebuilds != oldWidget.allowImplicitRebuilds ||
+        data != oldWidget.data ||
+        spacing != oldWidget.spacing ||
+        typography != oldWidget.typography ||
+        icons != oldWidget.icons;
   }
 
   @override
@@ -265,12 +260,28 @@ class FlexiInheritedWidget extends InheritedModel<FlexiAspect> {
     FlexiInheritedWidget oldWidget,
     Set<FlexiAspect> dependencies,
   ) {
+    final config = data.deviceTypeConfig;
+    final previous = oldWidget.data.deviceTypeConfig;
+    final targetChanged = config.targetDeviceType != previous.targetDeviceType;
     if (dependencies.contains(FlexiAspect.width) &&
-        data.screenWidth != oldWidget.data.screenWidth) {
+        (data.screenWidth != oldWidget.data.screenWidth ||
+            data.safeBlockHorizontal != oldWidget.data.safeBlockHorizontal ||
+            config.designMinWidth != previous.designMinWidth ||
+            config.designMaxWidth != previous.designMaxWidth ||
+            config.screenInfo.mobileLandscapeBreakpoint !=
+                previous.screenInfo.mobileLandscapeBreakpoint ||
+            targetChanged ||
+            spacing != oldWidget.spacing ||
+            typography != oldWidget.typography ||
+            icons != oldWidget.icons)) {
       return true;
     }
     if (dependencies.contains(FlexiAspect.height) &&
-        data.screenHeight != oldWidget.data.screenHeight) {
+        (data.screenHeight != oldWidget.data.screenHeight ||
+            data.safeBlockVertical != oldWidget.data.safeBlockVertical ||
+            config.designMinHeight != previous.designMinHeight ||
+            config.designMaxHeight != previous.designMaxHeight ||
+            targetChanged)) {
       return true;
     }
     if (dependencies.contains(FlexiAspect.pixelRatio) &&
@@ -278,21 +289,13 @@ class FlexiInheritedWidget extends InheritedModel<FlexiAspect> {
       return true;
     }
     if (dependencies.contains(FlexiAspect.breakpoint) &&
-        data.breakpoint != oldWidget.data.breakpoint) {
+        (data.breakpoint != oldWidget.data.breakpoint ||
+            data.orientation != oldWidget.data.orientation ||
+            targetChanged)) {
       return true;
     }
 
-    if (dependencies.contains(FlexiAspect.implicit)) {
-      if (allowImplicitRebuilds) {
-        return data != oldWidget.data ||
-               spacing != oldWidget.spacing ||
-               typography != oldWidget.typography ||
-               icons != oldWidget.icons;
-      }
-      return false;
-    }
-    
-    return false;
+    return allowImplicitRebuilds && dependencies.contains(FlexiAspect.implicit);
   }
 }
 
@@ -303,12 +306,9 @@ class Flexi {
   /// Using this method with an [aspect] ensures that your widget only rebuilds
   /// when the specific dimension or property changes.
   static ScreenAdaptiveData of(BuildContext context, {FlexiAspect? aspect}) {
-     // Use FlexiInheritedWidget.of (the data accessor)
     final data = FlexiInheritedWidget.of(context, aspect: aspect);
     if (data == null) {
-       // Fallback for safety? Or throw?
-       // If InheritedModel.inheritFrom returned null, config is missing.
-       throw FlutterError('FlexiConfig not found in context.');
+      throw FlutterError('FlexiConfig not found in context.');
     }
     return data;
   }

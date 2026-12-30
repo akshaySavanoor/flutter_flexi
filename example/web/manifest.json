@@ -1,12 +1,11 @@
 {
-    "name": "flexi_ui_example",
-    "short_name": "flexi_ui_example",
+    "name": "Flexi UI – Responsive Flutter layout demo",
+    "short_name": "Flexi UI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#303f9f",
+    "theme_color": "#303f9f",
+    "description": "Explore responsive layouts, grids and typography with Flexi UI.",
     "prefer_related_applications": false,
     "icons": [
         {

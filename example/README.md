@@ -1,16 +1,29 @@
-# flexi_ui_example
+# Flexi UI example
 
-A new Flutter project.
+Run the responsive dashboard and settings playground from this directory with Flutter 3.47+ and Dart 3.13+. The example uses material_ui. The library itself supports earlier SDKs.
 
-## Getting Started
+```sh
+flutter pub get
+flutter test
+flutter run
+```
 
-This project is a starting point for a Flutter application.
+The dashboard lifecycle test mounts the app ten times, changes from phone to desktop width and checks for undisposed tracked objects. For frame and heap measurements, run on a physical device with `flutter run --profile` and switch off the debug overlay in settings.
 
-A few resources to get you started if this is your first Flutter project:
+## Web preview
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Run `flutter build web --release --base-href /flutter_flexi/` for the project’s GitHub Pages path. Serve the output at that path to check the dashboard and navigation. For a different host, update the canonical URL and social preview links in `web/index.html` before deployment.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Android
+
+Use JDK 17 with an Android SDK configured for Flutter. The example targets Flutter's compile SDK and NDK versions and uses Gradle 9.9.4 and AGP 9.3.1 with built-in Kotlin. Run `flutter build apk --debug` to generate local SDK paths and build the example. The sample uses debug signing even for release builds.
+
+## Library checks on older SDKs
+
+Run these commands from the repository root to skip the example's newer dependencies.
+
+```sh
+flutter pub get --no-example
+flutter analyze --no-pub lib test
+flutter test --no-pub
+```

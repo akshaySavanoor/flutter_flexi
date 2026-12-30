@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../flexi_ui.dart';
 
@@ -42,16 +42,7 @@ class FlexiDebugOverlay extends StatelessWidget {
 class _OverlayContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // We use a Builder to ensure we have the correct context for Flexi.of
-    // but FlexiDebugOverlay is child of FlexiConfig, so context is valid?
-    // Actually FlexiConfig wraps child in FlexiInheritedWidget, then that child
-    // might be FlexiDebugOverlay. So FlexiDebugOverlay is INSIDE FlexiInheritedWidget.
-    // Yes, FlexiConfig structure: FlexiInheritedWidget(child: FlexiDebugOverlay(child: userChild))
-    // So context here can access FlexiInheritedWidget.
-
-    // Subscribe to width and height for live updates
-    final data = Flexi.of(context, aspect: FlexiAspect.width);
-    Flexi.of(context, aspect: FlexiAspect.height);
+    final data = FlexiConfig.of(context).data;
 
     final config = data.deviceTypeConfig;
     final scaleW = data.screenWidth / config.designMinWidth;
@@ -61,13 +52,13 @@ class _OverlayContent extends StatelessWidget {
       margin: const EdgeInsets.all(8),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.black.withAlpha(200),
+        color: const Color(0xC8000000),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withAlpha(80)),
+        border: Border.all(color: const Color(0x50FFFFFF)),
       ),
       child: DefaultTextStyle(
         style: const TextStyle(
-          color: Colors.white,
+          color: Color(0xFFFFFFFF),
           fontSize: 10,
           fontFamily: 'monospace',
           fontWeight: FontWeight.w500,
@@ -81,11 +72,11 @@ class _OverlayContent extends StatelessWidget {
               'Flexi Debug',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Colors.blueAccent,
+                color: Color(0xFF448AFF),
                 fontSize: 11,
               ),
             ),
-            const Divider(color: Colors.white24, height: 8),
+            const SizedBox(height: 8),
             _Row('Size',
                 '${data.screenWidth.toInt()} x ${data.screenHeight.toInt()}'),
             _Row('Breakpoint', data.breakpoint.name),

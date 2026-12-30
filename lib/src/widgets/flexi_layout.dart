@@ -11,12 +11,12 @@ import '../../flexi_ui.dart';
 /// If a specific layout is not provided, it falls back gracefully:
 /// - Desktop falls back to Tablet, then Mobile.
 /// - Tablet falls back to Mobile.
-/// - Mobile is required (or inferred if others are missing, but practically required).
+/// - Mobile is required.
 class FlexiLayout extends StatelessWidget {
   /// The widget to display on mobile devices (phone portrait/landscape).
   final Widget mobile;
 
-  /// The widget to display on tablet devices (landscape).
+  /// The widget to display at the tablet breakpoint in either orientation.
   /// If null, [mobile] will be used.
   final Widget? tablet;
 

@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 /// A controller that manages the state of [FlexiConfig] parameters.
 /// 
@@ -60,18 +60,21 @@ class FlexiConfigController extends ChangeNotifier {
 
   /// Updates the [mobilePortraitBreakpoint] and notifies listeners.
   void updateMobilePortraitBreakpoint(double value) {
+    if (value >= mobileLandscapeBreakpoint) return;
     mobilePortraitBreakpoint = value;
     notifyListeners();
   }
 
   /// Updates the [mobileLandscapeBreakpoint] and notifies listeners.
   void updateMobileLandscapeBreakpoint(double value) {
+    if (value <= mobilePortraitBreakpoint || value >= tabletLandscapeBreakpoint) return;
     mobileLandscapeBreakpoint = value;
     notifyListeners();
   }
 
   /// Updates the [tabletLandscapeBreakpoint] and notifies listeners.
   void updateTabletLandscapeBreakpoint(double value) {
+    if (value <= mobileLandscapeBreakpoint) return;
     tabletLandscapeBreakpoint = value;
     notifyListeners();
   }

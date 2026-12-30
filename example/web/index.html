@@ -1,38 +1,46 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <meta charset="utf-8">
   <base href="$FLUTTER_BASE_HREF">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexi UI – Responsive Flutter layout demo</title>
+  <meta name="description" content="Try the flexi_ui Flutter package. Resize the dashboard to see adaptive grids, navigation, typography and split views on phone, tablet and desktop layouts.">
+  <link rel="canonical" href="https://akshaysavanoor.github.io/flutter_flexi/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flexi UI – Responsive Flutter layout demo">
+  <meta property="og:description" content="Resize a Flutter dashboard and explore adaptive navigation, grids, split views and fluid typography.">
+  <meta property="og:url" content="https://akshaysavanoor.github.io/flutter_flexi/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/akshaySavanoor/flutter_flexi/master/screenshots/dashboard-wide.png">
+  <meta property="og:image:alt" content="Flexi UI dashboard with side navigation and a responsive metrics grid">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#303f9f">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="flexi_ui_example">
+  <meta name="apple-mobile-web-app-title" content="Flexi UI">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>flexi_ui_example</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #202543; }
+    main { max-width: 38rem; padding: 8vh 6vw; margin: auto; }
+    h1 { line-height: 1.2; }
+    a { color: #303f9f; }
+  </style>
 </head>
 <body>
+  <main id="intro">
+    <h1>Flexi UI for Flutter</h1>
+    <p>Resize the dashboard to try responsive grids and adaptive navigation.
+      Open the split view to see how each panel responds to its own width.</p>
+    <p><a href="https://pub.dev/packages/flexi_ui">Install flexi_ui</a>
+      or <a href="https://github.com/akshaySavanoor/flutter_flexi#readme">read the Flutter layout guide</a>.</p>
+    <noscript>Enable JavaScript to run the interactive demo.</noscript>
+  </main>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      document.getElementById('intro')?.remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

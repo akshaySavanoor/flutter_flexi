@@ -1,5 +1,5 @@
 import 'package:flexi_ui/flexi_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A screen demonstrating the framework's ability to handle independent
 /// responsive contexts within a split-view layout.

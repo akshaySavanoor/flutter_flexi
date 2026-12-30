@@ -7,28 +7,8 @@ import '../widgets/flexi_config.dart';
 
 /// Semantic extensions for [BuildContext] to simplify access to Flexi UI data.
 extension FlexiContext on BuildContext {
-  /// Access the [FlexiHelper] to get responsive data without manually specifying aspects.
-  ///
-  /// **Note**: Accessing properties via `context.flexi...` will usually behave like
-  /// a full data dependency unless the internal implementation is optimized.
-  /// However, for cleaner syntax, this is preferred.
-  ///
-  /// Currently, accessing `context.flexi` does NOT trigger a rebuild itself,
-  /// but accessing properties on the helper MIGHT if we wired it that way.
-  /// But `FlexiHelper` is just a wrapper.
-  ///
-  /// To ensure efficient rebuilds, continue to use `Flexi.of(context, aspect: ...)`
-  /// or this helper if it internally delegates correctly.
-  ///
-  /// Actually, for strictly granular rebuilds, `InheritedModel` requires `inheritFrom`
-  /// with an aspect.
-  ///
-  /// If we want `context.flexi.breakpoint` to only rebuild on breakpoint changes,
-  /// this extension needs to be careful.
-  ///
-  /// Proposed design:
-  /// `context.flexi` returns a lightweight helper.
-  /// `helper.breakpoint` calls `FlexiInheritedWidget.of(context, aspect: 'breakpoint')`.
+  /// Each getter subscribes to its relevant [FlexiAspect] during build.
+  /// Read values where needed and avoid storing the context-backed helper.
   FlexiHelper get flexi => FlexiHelper(this);
 }
 
@@ -40,10 +20,11 @@ class FlexiHelper {
 
   /// The current semantic breakpoint (e.g., phone, tablet, desktop).
   ///
-  /// Triggers a rebuild ONLY when the breakpoint changes.
+  /// Subscribes to [FlexiAspect.breakpoint].
   FlexiBreakpoint get breakpoint {
     // Explicitly listen to 'breakpoint' aspect
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
+    final data =
+        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
     if (data == null) {
       // Fallback or throw? Ideally this shouldn't happen if FlexiConfig is present.
       // If null, we can't really do much. Return a default or throw helpful error.
@@ -57,9 +38,8 @@ class FlexiHelper {
   ///
   /// Triggers a rebuild if the configuration changes (rare).
   TargetDeviceType get deviceType {
-    // We listen to breakpoint aspect since device type categorization 
-    // is tied to screen dimension categories.
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
+    final data =
+        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
     if (data == null) {
       throw FlutterError(
           'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
@@ -92,7 +72,8 @@ class FlexiHelper {
 
   /// The current device pixel ratio.
   double get devicePixelRatio {
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.pixelRatio);
+    final data =
+        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.pixelRatio);
     if (data == null) {
       throw FlutterError(
           'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
@@ -102,8 +83,8 @@ class FlexiHelper {
 
   /// The current device orientation.
   Orientation get orientation {
-    // Orientation depends on width/height implicitly in our model
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.width);
+    final data =
+        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
     if (data == null) {
       throw FlutterError(
           'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
@@ -112,8 +93,11 @@ class FlexiHelper {
   }
 
   /// Whether the current device is categorized as mobile.
-  bool get isMobile => breakpoint == FlexiBreakpoint.mobilePortrait || 
-                       breakpoint == FlexiBreakpoint.mobileLandscape;
+  bool get isMobile {
+    final current = breakpoint;
+    return current == FlexiBreakpoint.mobilePortrait ||
+        current == FlexiBreakpoint.mobileLandscape;
+  }
 
   /// Whether the current device is categorized as a tablet.
   bool get isTablet => breakpoint == FlexiBreakpoint.tablet;

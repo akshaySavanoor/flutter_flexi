@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-/// Ensures a minimum tap target size (Default: 48x48) for accessibility.
+/// Reserves space for a tap target (default 48x48). Wrap this widget in a
+/// GestureDetector with HitTestBehavior.opaque to make the padding tappable.
 class FlexiMinTapTarget extends StatelessWidget {
   final Widget child;
   final double minSize;
@@ -40,9 +41,6 @@ class FlexiTextClamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Aspect lookup: We listen only to what's necessary (textScaler)
-    // In newer Flutter, we can use MediaQuery.textScalerOf(context).
-    // For universal compatibility, we use the model but copy it.
     final data = MediaQuery.of(context);
     final clampedScale = data.textScaler.clamp(
       maxScaleFactor: maxScaleFactor,
