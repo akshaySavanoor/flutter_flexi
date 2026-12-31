@@ -20,10 +20,13 @@ Use JDK 17 with an Android SDK configured for Flutter. The example targets Flutt
 
 ## Library checks on older SDKs
 
-Run these commands from the repository root to skip the example's newer dependencies.
+Flutter 3.16 can look for the example's dependency file even with `--no-example`. To check the library alone, create a separate checkout from the repository root. The original checkout keeps the full example.
 
 ```sh
-flutter pub get --no-example
+git clone --sparse . ../flexi-library-check
+cd ../flexi-library-check
+git sparse-checkout set lib test
+flutter pub get
 flutter analyze --no-pub lib test
 flutter test --no-pub
 ```
