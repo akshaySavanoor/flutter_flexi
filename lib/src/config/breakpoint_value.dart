@@ -49,7 +49,9 @@ class BreakpointValue<T> {
     return switch (breakpoint) {
       FlexiBreakpoint.desktop => desktop ?? tablet ?? mobile,
       FlexiBreakpoint.tablet => tablet ?? mobile,
-      FlexiBreakpoint.mobilePortrait || FlexiBreakpoint.mobileLandscape => mobile,
+      FlexiBreakpoint.mobilePortrait ||
+      FlexiBreakpoint.mobileLandscape =>
+        mobile,
     };
   }
 }

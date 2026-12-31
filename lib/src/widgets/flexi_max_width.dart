@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 /// A container that constrains its child's width on large screens and centers it.
-/// 
+///
 /// This is typical for "Main Content" areas that shouldn't stretch infinitely.
 class FlexiMaxWidth extends StatelessWidget {
   /// The maximum width the child can occupy.

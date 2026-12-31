@@ -3,8 +3,8 @@ import '../widgets/flexi_config.dart';
 import '../constants/flexi_aspect.dart';
 
 /// A helper widget that switches between navigation patterns based on screen size.
-/// 
-/// Typically used to switch between a [BottomNavigationBar] on mobile and a 
+///
+/// Typically used to switch between a [BottomNavigationBar] on mobile and a
 /// [NavigationRail] or [Drawer] on desktop.
 class FlexiAdaptiveNav extends StatelessWidget {
   /// The navigation widget to use for mobile and small tablet portrait.

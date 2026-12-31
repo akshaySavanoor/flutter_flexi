@@ -11,7 +11,8 @@ extension AdaptiveSizeProvider on num {
   /// Calculates the adaptive width based on the current parent width and target parent width
   /// using the [ResponsiveLayout] context.
   double fw(BuildContext context) {
-    final cardData = ResponsiveInheritedModel.of(context, aspect: FlexiAspect.width);
+    final cardData =
+        ResponsiveInheritedModel.of(context, aspect: FlexiAspect.width);
     if (cardData != null) {
       return (cardData.currentParentWidth * this) / cardData.targetParentWidth;
     }
@@ -34,7 +35,8 @@ extension AdaptiveSizeProvider on num {
   /// Calculates the adaptive height based on the current parent height and target parent height
   /// using the [ResponsiveLayout] or [FlexiConfig] context.
   double fh(BuildContext context) {
-    final cardData = ResponsiveInheritedModel.of(context, aspect: FlexiAspect.height);
+    final cardData =
+        ResponsiveInheritedModel.of(context, aspect: FlexiAspect.height);
     if (cardData != null) {
       return (cardData.currentParentHeight * this) /
           cardData.targetParentHeight;

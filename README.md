@@ -10,7 +10,7 @@
 flutter pub add flexi_ui
 ```
 
-Flexi UI 1.3.0 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.0` in your `pubspec.yaml` or run the command above.
+Flexi UI 1.3.1 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.1` in your `pubspec.yaml` or run the command above.
 
 Upgrading from 1.2.x? Review the [1.3.0 upgrade notes](CHANGELOG.md) for changes to text scaling, grid spacing and unbounded layouts.
 

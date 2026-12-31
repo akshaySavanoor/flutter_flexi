@@ -4,7 +4,7 @@ import '../constants/flexi_aspect.dart';
 import '../constants/flexi_breakpoint.dart';
 
 /// Provides responsive animation durations based on the current device.
-/// 
+///
 /// Generally, desktop animations are slightly slower to feel more substantial,
 /// while mobile animations are faster to feel snappy.
 class FlexiMotion {

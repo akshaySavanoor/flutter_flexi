@@ -4,7 +4,7 @@ import '../constants/flexi_aspect.dart';
 import '../constants/flexi_breakpoint.dart';
 
 /// A widget that efficiently hides/shows its child based on breakpoints.
-/// 
+///
 /// Unlike [Visibility] or [Offstage], this widget does not build the child at all
 /// if it is marked as hidden for the current breakpoint, reducing layout cost.
 class FlexiVisibility extends StatelessWidget {
@@ -30,10 +30,13 @@ class FlexiVisibility extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final breakpoint = Flexi.of(context, aspect: FlexiAspect.breakpoint).breakpoint;
+    final breakpoint =
+        Flexi.of(context, aspect: FlexiAspect.breakpoint).breakpoint;
 
     final isVisible = switch (breakpoint) {
-      FlexiBreakpoint.mobilePortrait || FlexiBreakpoint.mobileLandscape => mobile,
+      FlexiBreakpoint.mobilePortrait ||
+      FlexiBreakpoint.mobileLandscape =>
+        mobile,
       FlexiBreakpoint.tablet => tablet,
       FlexiBreakpoint.desktop => desktop,
     };

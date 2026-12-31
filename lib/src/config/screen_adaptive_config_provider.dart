@@ -24,10 +24,10 @@ extension SizeExtension on num {
   double rw(BuildContext context) {
     final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
     if (data == null) throw Exception('FlexiConfig not found in context.');
-    double designWidthValue =
-        data.deviceTypeConfig.targetDeviceType == TargetDeviceType.mobilePortrait
-            ? data.deviceTypeConfig.designMinWidth
-            : data.deviceTypeConfig.designMaxWidth;
+    double designWidthValue = data.deviceTypeConfig.targetDeviceType ==
+            TargetDeviceType.mobilePortrait
+        ? data.deviceTypeConfig.designMinWidth
+        : data.deviceTypeConfig.designMaxWidth;
     assert(designWidthValue > 0, 'Design width must be greater than zero.');
     return (this * data.screenWidth) / max(1.0, designWidthValue);
   }
@@ -36,10 +36,10 @@ extension SizeExtension on num {
   double rh(BuildContext context) {
     final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
     if (data == null) throw Exception('FlexiConfig not found in context.');
-    double designHeightValue =
-        data.deviceTypeConfig.targetDeviceType == TargetDeviceType.mobilePortrait
-            ? data.deviceTypeConfig.designMinHeight
-            : data.deviceTypeConfig.designMaxHeight;
+    double designHeightValue = data.deviceTypeConfig.targetDeviceType ==
+            TargetDeviceType.mobilePortrait
+        ? data.deviceTypeConfig.designMinHeight
+        : data.deviceTypeConfig.designMaxHeight;
     assert(designHeightValue > 0, 'Design height must be greater than zero.');
     return (this * data.screenHeight) / max(1.0, designHeightValue);
   }
@@ -89,23 +89,25 @@ extension AdaptiveWidthExtension on Tuple2<num, num> {
     FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
     final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
     if (data == null) throw Exception('FlexiConfig not found in context.');
-    double designWidthValue =
-        data.deviceTypeConfig.targetDeviceType == TargetDeviceType.mobilePortrait
-            ? data.deviceTypeConfig.designMinWidth
-            : data.deviceTypeConfig.designMaxWidth;
-    double designHeightValue =
-        data.deviceTypeConfig.targetDeviceType == TargetDeviceType.mobilePortrait
-            ? data.deviceTypeConfig.designMinHeight
-            : data.deviceTypeConfig.designMaxHeight;
+    double designWidthValue = data.deviceTypeConfig.targetDeviceType ==
+            TargetDeviceType.mobilePortrait
+        ? data.deviceTypeConfig.designMinWidth
+        : data.deviceTypeConfig.designMaxWidth;
+    double designHeightValue = data.deviceTypeConfig.targetDeviceType ==
+            TargetDeviceType.mobilePortrait
+        ? data.deviceTypeConfig.designMinHeight
+        : data.deviceTypeConfig.designMaxHeight;
     double smallScreenDiagonal =
         sqrt(pow(item1.toDouble(), 2) + pow(item2.toDouble(), 2));
     double screenDiagonal =
         sqrt(pow(data.screenWidth, 2) + pow(data.screenHeight, 2));
     double screenDesignDiagonal =
         sqrt(pow(designWidthValue, 2) + pow(designHeightValue, 2));
-    assert(screenDesignDiagonal > 0, 'Design diagonal must be greater than zero.');
+    assert(
+        screenDesignDiagonal > 0, 'Design diagonal must be greater than zero.');
 
-    return (smallScreenDiagonal * screenDiagonal) / max(1.0, screenDesignDiagonal);
+    return (smallScreenDiagonal * screenDiagonal) /
+        max(1.0, screenDesignDiagonal);
   }
 }
 

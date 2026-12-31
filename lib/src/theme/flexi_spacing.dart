@@ -4,7 +4,7 @@ import '../../flexi_ui.dart';
 
 /// A centralized, responsive spacing system for uniform layout scaling.
 ///
-/// [FlexiSpacing] provides a set of standardized spacing values that adapt fluidly 
+/// [FlexiSpacing] provides a set of standardized spacing values that adapt fluidly
 /// across mobile, tablet, and desktop breakpoints using [FlexiSpacingConfig] provided
 /// by [FlexiConfig].
 ///

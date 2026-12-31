@@ -22,6 +22,8 @@ jobs:
           channel: stable
           flutter-version: ${{ matrix.flutter }}
       - run: flutter pub get
+      - if: matrix.flutter == ''
+        run: dart format --output=none --set-exit-if-changed lib
       - run: flutter analyze --no-pub lib test
       - run: flutter test --no-pub
 

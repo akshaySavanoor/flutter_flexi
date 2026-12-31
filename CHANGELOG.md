@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 (2026-12-31)
+
+- Applied Dart formatting to ten library files. The public API and runtime behavior are unchanged.
+
 ## 1.3.0 (2026-12-31)
 
 ### Upgrade notes

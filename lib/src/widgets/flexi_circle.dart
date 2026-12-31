@@ -13,7 +13,7 @@ class FlexiCircle extends StatelessWidget {
 
   /// The child widget to center within the circle.
   final Widget? child;
-  
+
   /// The background color of the circle.
   final Color? color;
 
