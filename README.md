@@ -10,7 +10,9 @@
 flutter pub add flexi_ui
 ```
 
-The command installs the published release. This README describes the development version, which requires Flutter 3.16+ and Dart 3.2+. The lazy grid and sizing fixes listed in the [changelog](CHANGELOG.md) are pending release.
+Flexi UI 1.3.0 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.0` in your `pubspec.yaml` or run the command above.
+
+Upgrading from 1.2.x? Review the [1.3.0 upgrade notes](CHANGELOG.md) for changes to text scaling, grid spacing and unbounded layouts.
 
 ## Build a responsive Flutter screen
 
@@ -148,7 +150,7 @@ Widget buildPreview() {
 }
 ```
 
-With those constraints the inner box measures 60 × 40. The `Builder` supplies a context below the card. In the development version, an unbounded axis uses a scale of one. Give the card a finite height if it must scale vertically inside a list.
+With those constraints the inner box measures 60 × 40. The `Builder` supplies a context below the card. An unbounded axis uses a scale of one. Give the card a finite height if it must scale vertically inside a list.
 
 ## Responsive grids
 
@@ -167,7 +169,7 @@ Widget buildSummary(List<Widget> tiles) {
 
 ### Long lists and catalogs
 
-**Pending release.** Use `FlexiSliverGrid` inside a vertical `CustomScrollView` to build tiles as they approach the viewport. Combine it with `SliverPadding`, headers and lists in one scroll view. Put the scroll view in `Expanded` when it is a child of a `Column`.
+Use `FlexiSliverGrid` inside a vertical `CustomScrollView` to build tiles as they approach the viewport. Combine it with `SliverPadding`, headers and lists in one scroll view. Put the scroll view in `Expanded` when it is a child of a `Column`.
 
 ```dart
 Widget buildCatalog(List<String> products) {
@@ -230,7 +232,7 @@ Pass `FlexiSpacingConfig`, `FlexiTypographyConfig` and `FlexiIconConfig` to the 
 
 ## Accessibility and device features
 
-- **Large text**. Let text wrap and allow controls to grow. The development version returns base font sizes from `FlexiTextStyles`. Flutter's `Text` applies the system scale. Pass `MediaQuery.textScalerOf(context)` explicitly to a custom `TextPainter`. Limit `FlexiTextClamp` to individual elements where a cap is justified.
+- **Large text**. Let text wrap and allow controls to grow. `FlexiTextStyles` returns base font sizes. Flutter's `Text` applies the system scale. Pass `MediaQuery.textScalerOf(context)` explicitly to a custom `TextPainter`. Limit `FlexiTextClamp` to individual elements where a cap is justified.
 - **Touch and keyboard**. `FlexiMinTapTarget` reserves 48 × 48 by default. Put an opaque gesture detector outside it to include the padding in hit testing. Prefer standard buttons for built-in focus, semantics and keyboard activation.
 - **Insets and keyboards**. Use `SafeArea` for cutouts, a scrollable form for small windows, and `MediaQuery.viewInsetsOf(context).bottom` for custom keyboard-aware panels. Avoid applying the same inset twice.
 - **Foldables**. Use Flutter's `DisplayFeatureSubScreen` to select a region around a hinge, then measure that region with `useParentConstraints`. A breakpoint alone cannot locate a hinge.
