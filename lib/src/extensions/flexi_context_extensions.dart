@@ -1,5 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import '../config/screen_adaptive_config_provider.dart';
+import '../config/responsive_card_config_provider.dart';
+import 'flexi_safe_scaling.dart';
 import '../constants/constants.dart';
 import '../constants/flexi_aspect.dart';
 import '../constants/flexi_breakpoint.dart';
@@ -18,81 +21,61 @@ class FlexiHelper {
 
   FlexiHelper(this._context);
 
-  /// The current semantic breakpoint (e.g., phone, tablet, desktop).
-  ///
-  /// Subscribes to [FlexiAspect.breakpoint].
-  FlexiBreakpoint get breakpoint {
-    // Explicitly listen to 'breakpoint' aspect
-    final data =
-        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
-    if (data == null) {
-      // Fallback or throw? Ideally this shouldn't happen if FlexiConfig is present.
-      // If null, we can't really do much. Return a default or throw helpful error.
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.breakpoint;
-  }
+  /// The current layout tier.
+  FlexiBreakpoint get breakpoint =>
+      Flexi.watch(_context, aspect: FlexiAspect.breakpoint).breakpoint;
 
-  /// The current target device type (phone vs desktop design target).
-  ///
-  /// Triggers a rebuild if the configuration changes (rare).
-  TargetDeviceType get deviceType {
-    final data =
-        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
-    if (data == null) {
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.deviceTypeConfig.targetDeviceType;
-  }
+  /// The configured design target, independent of the current layout tier.
+  TargetDeviceType get deviceType =>
+      Flexi.watch(_context, aspect: FlexiAspect.breakpoint)
+          .deviceTypeConfig
+          .targetDeviceType;
 
-  /// The current screen size in logical pixels.
+  /// The current window or panel size in logical pixels.
   Size get screenSize => Size(screenWidth, screenHeight);
 
-  /// The current screen width in logical pixels.
-  double get screenWidth {
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.width);
-    if (data == null) {
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.screenWidth;
-  }
+  /// The current width in logical pixels.
+  double get screenWidth => Flexi.widthOf(_context);
 
-  /// The current screen height in logical pixels.
-  double get screenHeight {
-    final data = FlexiInheritedWidget.of(_context, aspect: FlexiAspect.height);
-    if (data == null) {
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.screenHeight;
-  }
+  /// The current height in logical pixels.
+  double get screenHeight => Flexi.heightOf(_context);
 
   /// The current device pixel ratio.
-  double get devicePixelRatio {
-    final data =
-        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.pixelRatio);
-    if (data == null) {
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.devicePixelRatio;
-  }
+  double get devicePixelRatio =>
+      Flexi.watch(_context, aspect: FlexiAspect.pixelRatio).devicePixelRatio;
 
-  /// The current device orientation.
-  Orientation get orientation {
-    final data =
-        FlexiInheritedWidget.of(_context, aspect: FlexiAspect.breakpoint);
-    if (data == null) {
-      throw FlutterError(
-          'FlexiConfig not found in context. Make sure to wrap your app with FlexiConfig.');
-    }
-    return data.orientation;
-  }
+  /// Orientation of the measured window or panel.
+  Orientation get orientation =>
+      Flexi.watch(_context, aspect: FlexiAspect.breakpoint).orientation;
 
-  /// Whether the current device is categorized as mobile.
+  /// A fraction of the available width, e.g. w(0.5) for half.
+  double w(num fraction) => fraction.w(_context);
+
+  /// A fraction of the available height.
+  double h(num fraction) => fraction.h(_context);
+
+  /// Scale a width from the configured design target.
+  double rw(num value) => value.rw(_context);
+
+  /// Scale a height from the configured design target.
+  double rh(num value) => value.rh(_context);
+
+  /// Interpolate across the design width range.
+  double aw(num min, num max) => min.aw(max, _context);
+
+  /// Interpolate across the design height range.
+  double ah(num min, num max) => min.ah(max, _context);
+
+  /// Scale to the nearest responsive card or fall back to design width.
+  double fw(num value) => value.fw(_context);
+
+  /// Scale to the nearest responsive card or fall back to design height.
+  double fh(num value) => value.fh(_context);
+
+  /// Scale uniformly inside a responsive card.
+  double fs(num value) => value.fs(_context);
+
+  /// Whether either mobile layout is active.
   bool get isMobile {
     final current = breakpoint;
     return current == FlexiBreakpoint.mobilePortrait ||

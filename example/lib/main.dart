@@ -48,6 +48,7 @@ class _FlexiExampleAppState extends State<FlexiExampleApp> {
       ),
       builder: (context, child) {
         return FlexiConfig(
+          breakpointStrategy: configController.strategy,
           showDebugOverlay: configController.showDebugOverlay,
           designMinWidth: configController.designMinWidth,
           designMaxWidth: configController.designMaxWidth,
@@ -86,6 +87,7 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final extended = Flexi.widthOf(context) > 1200;
     return FlexiAdaptiveNav(
       mobile: Scaffold(
         body: _screens[_selectedIndex],
@@ -126,7 +128,7 @@ class _MainShellState extends State<MainShell> {
         body: Row(
           children: [
             NavigationRail(
-              extended: context.flexi.screenWidth > 1200,
+              extended: extended,
               selectedIndex: _selectedIndex,
               onDestinationSelected: (index) =>
                   setState(() => _selectedIndex = index),
@@ -143,7 +145,7 @@ class _MainShellState extends State<MainShell> {
                   ),
                 ),
               ),
-              labelType: context.flexi.screenWidth > 1200
+              labelType: extended
                   ? NavigationRailLabelType.none
                   : NavigationRailLabelType.all,
               destinations: const [

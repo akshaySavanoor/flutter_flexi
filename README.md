@@ -10,7 +10,7 @@
 flutter pub add flexi_ui
 ```
 
-Flexi UI 1.3.2 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.2` in your `pubspec.yaml` or run the command above.
+Flexi UI requires Flutter 3.16 or later and Dart 3.2 or later. The examples below describe the 1.4.0 development branch. For the latest published API, see [pub.dev](https://pub.dev/packages/flexi_ui).
 
 Upgrading from 1.2.x? Review the [1.3.0 upgrade notes](CHANGELOG.md) for changes to text scaling, grid spacing and unbounded layouts.
 
@@ -94,12 +94,41 @@ Flexi UI measures the current window in logical pixels. A panel can opt into loc
 | Landscape | 768 to below 1100 | `tablet` | `tablet` |
 | Landscape | 1100 or more | `desktop` | `desktop` |
 
-Set `mobilePortraitBreakpoint`, `mobileLandscapeBreakpoint` and `tabletLandscapeBreakpoint` on `FlexiConfig` in strictly increasing order. For a width-only rule independent of orientation, use `context.flexi.screenWidth >= 900`.
+Set `mobilePortraitBreakpoint`, `mobileLandscapeBreakpoint` and `tabletLandscapeBreakpoint` on `FlexiConfig` in strictly increasing order. This is the default `FlexiBreakpointStrategy.orientationAware` policy.
 
 - `FlexiLayout` and `BreakpointValue<T>` fall back from desktop to tablet to mobile. Only mobile is required.
-- `FlexiAdaptiveNav` uses mobile navigation in portrait and on small landscape screens. Landscape tablets use `tablet` or fall back to `desktop`. Supply complete page shells when switching between a bottom bar and a side rail.
+- By default, `FlexiAdaptiveNav` uses mobile navigation in portrait and on small landscape screens. Landscape tablets use `tablet` or fall back to `desktop`. Supply complete page shells when switching between a bottom bar and a side rail.
 - `FlexiVisibility(mobile: false, child: filters)` removes the filters from the mobile tree. Keep important state outside the hidden child.
 - `context.flexi.deviceType` reports the configured design target. Use `context.flexi.breakpoint` or `isMobile`, `isTablet` and `isDesktop` for the current layout.
+
+### Width-only layouts
+
+For a tablet in portrait or a tall desktop window, select a layout by available width. The same rule works inside a locally constrained panel.
+
+```dart
+Widget adaptivePage(Widget page) => FlexiConfig(
+  breakpointStrategy: FlexiBreakpointStrategy.widthOnly,
+  mobilePortraitBreakpoint: 600,
+  tabletLandscapeBreakpoint: 1100,
+  child: page,
+);
+```
+
+Widths below 600 use the mobile branch, widths from 600 to below 1100 use tablet, and 1100 or above uses desktop. Mobile breakpoint names still reflect orientation. The landscape phone threshold remains the middle anchor for fluid sizing. Tablet navigation uses the tablet widget in either orientation and falls back to desktop.
+
+### Keep a draft while hiding a panel
+
+```dart
+Widget filters(Widget editor) => FlexiVisibility(
+  mobile: false,
+  maintainState: true,
+  child: editor,
+);
+```
+
+Hidden children stay mounted, retain memory and cannot take focus. Flutter tickers pause while hidden. Timers and streams continue, so use the default `false` for disposable views. For state shared by different `FlexiLayout` branches, keep it above the layout.
+
+### Values by breakpoint
 
 For a discrete change such as the number of actions on a toolbar, use a typed value.
 
@@ -197,6 +226,26 @@ The grid accounts for gaps and keeps one column when the pane is narrower than a
 
 ## Screen and component sizing
 
+Use a local helper during build when several values share the same context.
+
+```dart
+Widget panel(BuildContext context, Widget child) {
+  final size = context.flexi;
+  return SizedBox(
+    width: size.w(0.8),
+    child: Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: size.aw(12, 32),
+        vertical: size.rh(8),
+      ),
+      child: child,
+    ),
+  );
+}
+```
+
+The helper supports `w`, `h`, `rw`, `rh`, `aw`, `ah`, `fw`, `fh` and `fs`. Each method uses the same calculations and subscriptions as the numeric extension. Keep the helper local to the build method.
+
 Use normal Flutter constraints for structure. Choose one scaling method for each dimension.
 
 | Expression | Meaning |
@@ -234,6 +283,8 @@ Pass `FlexiSpacingConfig`, `FlexiTypographyConfig` and `FlexiIconConfig` to the 
 
 ## Accessibility and device features
 
+- **Reduced motion**. All three `FlexiMotion` durations return `Duration.zero` when Flutter reports disabled animations. Resolve the duration during build so the widget responds to changes. For repeating animations, stop the controller when motion is disabled.
+
 - **Large text**. Let text wrap and allow controls to grow. `FlexiTextStyles` returns base font sizes. Flutter's `Text` applies the system scale. Pass `MediaQuery.textScalerOf(context)` explicitly to a custom `TextPainter`. Limit `FlexiTextClamp` to individual elements where a cap is justified.
 - **Touch and keyboard**. `FlexiMinTapTarget` reserves 48 × 48 by default. Put an opaque gesture detector outside it to include the padding in hit testing. Prefer standard buttons for built-in focus, semantics and keyboard activation.
 - **Insets and keyboards**. Use `SafeArea` for cutouts, a scrollable form for small windows, and `MediaQuery.viewInsetsOf(context).bottom` for custom keyboard-aware panels. Avoid applying the same inset twice.
@@ -241,6 +292,25 @@ Pass `FlexiSpacingConfig`, `FlexiTypographyConfig` and `FlexiIconConfig` to the 
 - **Platform conventions**. Choose Material or Cupertino controls, pointer interactions, focus order and shortcuts in the app. Respect reduced motion with `MediaQuery.disableAnimationsOf(context)`. Use directional padding and alignment for right-to-left languages.
 
 ## Rebuilds and troubleshooting
+
+| Need | API | Updates |
+| --- | --- | --- |
+| Render several metrics | `Flexi.watch(context)` | All configuration changes |
+| Choose a layout | `Flexi.watch(context, aspect: FlexiAspect.breakpoint)` | Breakpoint, strategy, orientation or target changes |
+| Measure one axis | `Flexi.widthOf(context)` or `Flexi.heightOf(context)` | Corresponding axis and scaling inputs |
+| Inspect the current size in a callback | `Flexi.read(context)` | No subscription |
+
+```dart
+Widget widthLabel(BuildContext context) {
+  final width = Flexi.widthOf(context);
+  return GestureDetector(
+    onTap: () => debugPrint(Flexi.read(context).breakpoint.name),
+    child: Text('Panel width ${width.round()}'),
+  );
+}
+```
+
+`Flexi.read` returns a snapshot. Read again when you need the latest value. Existing `Flexi.of(context)` behavior is unchanged.
 
 Read values close to the widget that uses them. `context.flexi.screenWidth`, `screenHeight`, `screenSize`, `orientation` and `devicePixelRatio` subscribe to the corresponding layout data.
 

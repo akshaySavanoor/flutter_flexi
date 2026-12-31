@@ -20,10 +20,7 @@ class FlexiTextStyles {
   const FlexiTextStyles._();
 
   static FlexiTypographyConfig _config(BuildContext context) {
-    final inherited = InheritedModel.inheritFrom<FlexiInheritedWidget>(
-      context,
-      aspect: FlexiAspect.width,
-    )!;
+    final inherited = FlexiConfig.of(context, aspect: FlexiAspect.width);
     return inherited.typography;
   }
 

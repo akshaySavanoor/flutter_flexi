@@ -50,10 +50,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               _InfoCard(
                 child: Text(
-                  'Customize the core architecture parameters of the Flexi UI framework. '
-                  'Changes applied here dynamically propagate throughout the entire component tree.',
+                  'Adjust the layout and return to the dashboard to see the changes.',
                   style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
                 ),
+              ),
+              SwitchListTile(
+                title: const Text('Use width-only breakpoints'),
+                subtitle: Text(
+                  c.strategy == FlexiBreakpointStrategy.widthOnly
+                      ? 'Tablet starts at ${c.mobilePortraitBreakpoint.round()} and desktop at ${c.tabletLandscapeBreakpoint.round()} logical pixels in either orientation.'
+                      : 'Portrait and landscape use different phone thresholds.',
+                ),
+                value: c.strategy == FlexiBreakpointStrategy.widthOnly,
+                onChanged: c.useWidthOnly,
               ),
               const _SectionTitle('Design Anchors'),
               _ControlSection(
@@ -97,7 +106,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _ParameterControl(
                     name: 'mobileLandscapeBreakpoint',
-                    description: 'Dimension threshold for the Mobile Landscape layout category.',
+                    description: c.strategy == FlexiBreakpointStrategy.widthOnly
+                        ? 'Middle anchor for fluid sizing only.'
+                        : 'Upper width limit for landscape phones.',
                     value: c.mobileLandscapeBreakpoint,
                     min: 600,
                     max: 1000,

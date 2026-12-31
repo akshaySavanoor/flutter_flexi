@@ -8,22 +8,19 @@ import '../../flexi_ui.dart';
 extension SizeExtension on num {
   /// Multiplies the configured width by this fraction. Use 0.5 for half.
   double w(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.width);
     return this * data.screenWidth;
   }
 
   /// Multiplies the configured height by this fraction. Use 0.5 for half.
   double h(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.height);
     return this * data.screenHeight;
   }
 
   /// Calculates responsive width using context.
   double rw(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.width);
     double designWidthValue = data.deviceTypeConfig.targetDeviceType ==
             TargetDeviceType.mobilePortrait
         ? data.deviceTypeConfig.designMinWidth
@@ -34,8 +31,7 @@ extension SizeExtension on num {
 
   /// Calculates responsive height using context.
   double rh(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.height);
     double designHeightValue = data.deviceTypeConfig.targetDeviceType ==
             TargetDeviceType.mobilePortrait
         ? data.deviceTypeConfig.designMinHeight
@@ -65,8 +61,7 @@ extension AdaptiveWidthExtension on Tuple2<num, num> {
   /// Useful for "Fluid Typography", spacing, or any dimension that should grow proportionally.
   /// Subscribes only to width changes for maximum performance.
   double aw(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.width);
     double smallScreenValue = item1.toDouble();
     double largeScreenValue = item2.toDouble();
     double minWidth = data.deviceTypeConfig.designMinWidth;
@@ -87,8 +82,7 @@ extension AdaptiveWidthExtension on Tuple2<num, num> {
   /// screen diagonal.
   double d(BuildContext context) {
     FlexiInheritedWidget.of(context, aspect: FlexiAspect.width);
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.height);
     double designWidthValue = data.deviceTypeConfig.targetDeviceType ==
             TargetDeviceType.mobilePortrait
         ? data.deviceTypeConfig.designMinWidth
@@ -120,8 +114,7 @@ extension AdaptiveHeightExtension on Tuple2<num, num> {
   ///
   /// Subscribes only to height changes for maximum performance.
   double ah(BuildContext context) {
-    final data = FlexiInheritedWidget.of(context, aspect: FlexiAspect.height);
-    if (data == null) throw Exception('FlexiConfig not found in context.');
+    final data = Flexi.watch(context, aspect: FlexiAspect.height);
     double minHeight = data.deviceTypeConfig.designMinHeight;
     double maxHeight = data.deviceTypeConfig.designMaxHeight;
     if (data.screenHeight <= minHeight) return item1.toDouble();

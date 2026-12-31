@@ -5,6 +5,7 @@ import '../constants/flexi_breakpoint.dart';
 
 /// Provides responsive animation durations based on the current device.
 ///
+/// Returns [Duration.zero] when the platform requests reduced motion.
 /// Generally, desktop animations are slightly slower to feel more substantial,
 /// while mobile animations are faster to feel snappy.
 class FlexiMotion {
@@ -31,6 +32,7 @@ class FlexiMotion {
     required int tablet,
     required int desktop,
   }) {
+    if (MediaQuery.disableAnimationsOf(context)) return Duration.zero;
     final breakpoint =
         Flexi.of(context, aspect: FlexiAspect.breakpoint).breakpoint;
 

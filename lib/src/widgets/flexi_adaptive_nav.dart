@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../widgets/flexi_config.dart';
 import '../constants/flexi_aspect.dart';
+import '../constants/flexi_breakpoint.dart';
 
 /// A helper widget that switches between navigation patterns based on screen size.
 ///
@@ -32,7 +33,10 @@ class FlexiAdaptiveNav extends StatelessWidget {
       return desktop;
     }
 
-    if (config.isTabletLandscape) {
+    if (config.isTabletLandscape ||
+        (config.isTablet &&
+            config.screenInfo.breakpointStrategy ==
+                FlexiBreakpointStrategy.widthOnly)) {
       return tablet ?? desktop;
     }
 

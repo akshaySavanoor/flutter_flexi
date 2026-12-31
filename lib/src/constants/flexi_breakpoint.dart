@@ -15,3 +15,12 @@ enum FlexiBreakpoint {
   /// Desktop or large screen.
   desktop,
 }
+
+/// Determines how a window or local pane selects its layout tier.
+enum FlexiBreakpointStrategy {
+  /// Use separate portrait and landscape phone limits. Portrait caps at tablet.
+  orientationAware,
+
+  /// Use the portrait phone limit and desktop threshold in either orientation.
+  widthOnly,
+}

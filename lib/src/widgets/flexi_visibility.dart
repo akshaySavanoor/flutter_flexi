@@ -5,8 +5,7 @@ import '../constants/flexi_breakpoint.dart';
 
 /// A widget that efficiently hides/shows its child based on breakpoints.
 ///
-/// Unlike [Visibility] or [Offstage], this widget does not build the child at all
-/// if it is marked as hidden for the current breakpoint, reducing layout cost.
+/// By default a hidden child is removed. Enable [maintainState] to retain it.
 class FlexiVisibility extends StatelessWidget {
   /// The widget to show.
   final Widget child;
@@ -20,7 +19,12 @@ class FlexiVisibility extends StatelessWidget {
   /// Whether to show the child on desktop breakpoints.
   final bool desktop;
 
+  /// Keep the hidden subtree mounted with focus and animations disabled.
+  /// This retains memory and may build a child that starts hidden.
+  final bool maintainState;
+
   const FlexiVisibility({
+    this.maintainState = false,
     super.key,
     required this.child,
     this.mobile = true,
@@ -41,6 +45,12 @@ class FlexiVisibility extends StatelessWidget {
       FlexiBreakpoint.desktop => desktop,
     };
 
+    if (maintainState) {
+      return ExcludeFocus(
+          excluding: !isVisible,
+          child: Visibility(
+              visible: isVisible, maintainState: true, child: child));
+    }
     if (!isVisible) {
       return const SizedBox.shrink();
     }

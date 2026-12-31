@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../constants/constants.dart';
+import '../constants/flexi_breakpoint.dart';
 
 /// Information about the current screen dimensions and breakpoints.
 ///
@@ -26,7 +27,29 @@ class ScreenInfo {
   /// Current screen orientation.
   final Orientation orientation;
 
+  /// The rule used to classify this window or panel.
+  final FlexiBreakpointStrategy breakpointStrategy;
+
+  /// The resolved tier shared by layout, navigation and sizing consumers.
+  FlexiBreakpoint get breakpoint {
+    final portrait = orientation == Orientation.portrait;
+    final byWidth = breakpointStrategy == FlexiBreakpointStrategy.widthOnly;
+    final phoneLimit = byWidth || portrait
+        ? mobilePortraitBreakpoint
+        : mobileLandscapeBreakpoint;
+    if (width < phoneLimit) {
+      return portrait
+          ? FlexiBreakpoint.mobilePortrait
+          : FlexiBreakpoint.mobileLandscape;
+    }
+    if ((byWidth || !portrait) && width >= tabletLandscapeBreakpoint) {
+      return FlexiBreakpoint.desktop;
+    }
+    return FlexiBreakpoint.tablet;
+  }
+
   const ScreenInfo({
+    this.breakpointStrategy = FlexiBreakpointStrategy.orientationAware,
     required this.width,
     required this.height,
     required this.mobilePortraitBreakpoint,
@@ -39,6 +62,7 @@ class ScreenInfo {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ScreenInfo &&
+        other.breakpointStrategy == breakpointStrategy &&
         other.width == width &&
         other.height == height &&
         other.orientation == orientation &&
@@ -49,6 +73,7 @@ class ScreenInfo {
 
   @override
   int get hashCode => Object.hash(
+        breakpointStrategy,
         width,
         height,
         orientation,
@@ -93,32 +118,21 @@ class DeviceTypeConfig {
 
   /// Returns `true` if the device is a phone in portrait orientation.
   bool get isMobilePortrait =>
-      screenInfo.orientation == Orientation.portrait &&
-      screenInfo.width < screenInfo.mobilePortraitBreakpoint;
+      screenInfo.breakpoint == FlexiBreakpoint.mobilePortrait;
 
   /// Returns `true` if the device is a phone in landscape orientation.
   bool get isMobileLandscape =>
-      screenInfo.orientation == Orientation.landscape &&
-      screenInfo.width < screenInfo.mobileLandscapeBreakpoint;
+      screenInfo.breakpoint == FlexiBreakpoint.mobileLandscape;
 
   /// Returns `true` if the device is a tablet.
-  bool get isTablet =>
-      (screenInfo.orientation == Orientation.portrait &&
-          screenInfo.width >= screenInfo.mobilePortraitBreakpoint) ||
-      (screenInfo.orientation == Orientation.landscape &&
-          screenInfo.width >= screenInfo.mobileLandscapeBreakpoint &&
-          screenInfo.width < screenInfo.tabletLandscapeBreakpoint);
+  bool get isTablet => screenInfo.breakpoint == FlexiBreakpoint.tablet;
 
   /// Returns `true` if the device is a tablet in landscape orientation.
   bool get isTabletLandscape =>
-      screenInfo.orientation == Orientation.landscape &&
-      screenInfo.width >= screenInfo.mobileLandscapeBreakpoint &&
-      screenInfo.width < screenInfo.tabletLandscapeBreakpoint;
+      isTablet && screenInfo.orientation == Orientation.landscape;
 
   /// Returns `true` if the device screen width meets or exceeds the desktop breakpoint.
-  bool get isDesktop =>
-      screenInfo.orientation == Orientation.landscape &&
-      screenInfo.width >= screenInfo.tabletLandscapeBreakpoint;
+  bool get isDesktop => screenInfo.breakpoint == FlexiBreakpoint.desktop;
 
   @override
   bool operator ==(Object other) {

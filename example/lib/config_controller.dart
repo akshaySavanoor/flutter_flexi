@@ -2,7 +2,7 @@ import 'package:flexi_ui/flexi_ui.dart';
 import 'package:flutter/foundation.dart';
 
 /// A controller that manages the state of [FlexiConfig] parameters.
-/// 
+///
 /// This controller allows for dynamic updates to design anchors, breakpoints,
 /// and targeting strategies, facilitating real-time experimentation within
 /// the example application.
@@ -30,6 +30,15 @@ class FlexiConfigController extends ChangeNotifier {
 
   /// The primary device type this application was originally designed for.
   TargetDeviceType targetDevice = TargetDeviceType.mobilePortrait;
+
+  FlexiBreakpointStrategy strategy = FlexiBreakpointStrategy.orientationAware;
+
+  void useWidthOnly(bool enabled) {
+    strategy = enabled
+        ? FlexiBreakpointStrategy.widthOnly
+        : FlexiBreakpointStrategy.orientationAware;
+    notifyListeners();
+  }
 
   /// Determines whether the visual debug overlay is visible.
   bool showDebugOverlay = true;
@@ -67,7 +76,9 @@ class FlexiConfigController extends ChangeNotifier {
 
   /// Updates the [mobileLandscapeBreakpoint] and notifies listeners.
   void updateMobileLandscapeBreakpoint(double value) {
-    if (value <= mobilePortraitBreakpoint || value >= tabletLandscapeBreakpoint) return;
+    if (value <= mobilePortraitBreakpoint || value >= tabletLandscapeBreakpoint) {
+      return;
+    }
     mobileLandscapeBreakpoint = value;
     notifyListeners();
   }
@@ -93,6 +104,7 @@ class FlexiConfigController extends ChangeNotifier {
 
   /// Resets all configuration parameters to their default production values.
   void reset() {
+    strategy = FlexiBreakpointStrategy.orientationAware;
     designMinWidth = 360;
     designMaxWidth = 1440;
     designMinHeight = 480;
