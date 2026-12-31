@@ -12,7 +12,7 @@ jobs:
         flutter: ['3.16.0', '']
     steps:
       # Flutter 3.16 checks example metadata even with --no-example.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: |
             lib
@@ -35,8 +35,8 @@ jobs:
       run:
         working-directory: example
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: '17'
