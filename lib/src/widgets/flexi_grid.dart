@@ -26,37 +26,75 @@ class FlexiGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final double width = constraints.maxWidth.isFinite
-            ? constraints.maxWidth
-            : MediaQuery.sizeOf(context).width;
+    return _GridWidth(
+        preferred: children.isEmpty
+            ? minItemWidth
+            : children.length * minItemWidth + (children.length - 1) * spacing,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double width = constraints.maxWidth.isFinite
+                ? constraints.maxWidth
+                : MediaQuery.sizeOf(context).width;
 
-        final grid = GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.zero,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: _columnCount(width, minItemWidth, spacing),
-            crossAxisSpacing: spacing,
-            mainAxisSpacing: spacing,
-            childAspectRatio: childAspectRatio,
-          ),
-          itemCount: children.length,
-          itemBuilder: (context, index) => children[index],
-        );
+            final grid = GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: _columnCount(width, minItemWidth, spacing),
+                crossAxisSpacing: spacing,
+                mainAxisSpacing: spacing,
+                childAspectRatio: childAspectRatio,
+              ),
+              itemCount: children.length,
+              itemBuilder: (context, index) => children[index],
+            );
 
-        // If parent width was infinite, we must constrain the child to our
-        // safeWidth so GridView can calculate its item sizes.
-        return constraints.maxWidth.isFinite
-            ? grid
-            : SizedBox(width: width, child: grid);
-      },
-    );
+            // If parent width was infinite, we must constrain the child to our
+            // safeWidth so GridView can calculate its item sizes.
+            return constraints.maxWidth.isFinite
+                ? grid
+                : SizedBox(width: width, child: grid);
+          },
+        ));
   }
 }
 
 // A row of n cells has n - 1 gaps. Keep a single cell in narrow panes.
+// AlertDialog requests intrinsic width before assigning real constraints.
+// Keep this query out of LayoutBuilder and its lazy viewport.
+class _GridWidth extends SingleChildRenderObjectWidget {
+  const _GridWidth({required this.preferred, required super.child});
+
+  final double preferred;
+
+  @override
+  _GridWidthBox createRenderObject(BuildContext context) =>
+      _GridWidthBox(preferred);
+
+  @override
+  void updateRenderObject(BuildContext context, _GridWidthBox renderObject) {
+    renderObject.preferred = preferred;
+  }
+}
+
+class _GridWidthBox extends RenderProxyBox {
+  _GridWidthBox(this._preferred);
+
+  double _preferred;
+  set preferred(double value) {
+    if (value == _preferred) return;
+    _preferred = value;
+    markNeedsLayout();
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) => _preferred;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => _preferred;
+}
+
 int _columnCount(double width, double minimum, double gap) {
   final count = ((width + gap) / (minimum + gap)).floor();
   return count < 1 ? 1 : count;

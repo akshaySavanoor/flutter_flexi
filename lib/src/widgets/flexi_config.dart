@@ -61,6 +61,10 @@ class FlexiConfig extends StatelessWidget {
   /// Defaults to `false` (uses [MediaQuery]).
   final bool useParentConstraints;
 
+  /// Explicit insets in local coordinates for a panel overlapping a cutout.
+  /// By default only axes spanning the window inherit its padding.
+  final EdgeInsets? safePadding;
+
   /// If `true`, displays a debug overlay with screen metrics.
   ///
   /// This overlay is visible in debug and profile modes.
@@ -97,6 +101,7 @@ class FlexiConfig extends StatelessWidget {
     this.tabletLandscapeBreakpoint = 1100,
     this.targetDevice = TargetDeviceType.mobilePortrait,
     this.useParentConstraints = false,
+    this.safePadding,
     this.showDebugOverlay = false,
     this.allowImplicitRebuilds = false,
     this.spacing = FlexiSpacingConfig.defaultConfig,
@@ -142,7 +147,10 @@ class FlexiConfig extends StatelessWidget {
     assert(mobileLandscapeBreakpoint < tabletLandscapeBreakpoint,
         'mobileLandscapeBreakpoint must be < tabletLandscapeBreakpoint');
 
-    final padding = MediaQuery.paddingOf(context);
+    final padding = safePadding ?? MediaQuery.paddingOf(context);
+    final window = useParentConstraints && safePadding == null
+        ? MediaQuery.sizeOf(context)
+        : null;
     // Derive orientation from current dimensions for better support in nested layouts
     final orientation =
         width > height ? Orientation.landscape : Orientation.portrait;
@@ -183,8 +191,10 @@ class FlexiConfig extends StatelessWidget {
 
     final blockSizeHorizontal = width / 100;
     final blockSizeVertical = height / 100;
-    final safeAreaHorizontal = padding.horizontal;
-    final safeAreaVertical = padding.vertical;
+    final safeAreaHorizontal =
+        window == null || width == window.width ? padding.horizontal : 0.0;
+    final safeAreaVertical =
+        window == null || height == window.height ? padding.vertical : 0.0;
     final safeBlockHorizontal =
         (width - safeAreaHorizontal).clamp(0.0, width) / 100;
     final safeBlockVertical =

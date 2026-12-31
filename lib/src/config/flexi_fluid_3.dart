@@ -25,6 +25,18 @@ class FlexiFluid3 {
     required this.desktop,
   });
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FlexiFluid3 &&
+          other.runtimeType == runtimeType &&
+          other.mobile == mobile &&
+          other.tablet == tablet &&
+          other.desktop == desktop);
+
+  @override
+  int get hashCode => Object.hash(mobile, tablet, desktop);
+
   /// Resolves the fluid value based on the current context.
   ///
   /// Uses [Flexi.of(context)] to get scaling parameters.
@@ -46,18 +58,13 @@ class FlexiFluid3 {
     if (width <= p1) return mobile;
     if (width >= p3) return desktop;
 
-    if (width < p2) {
-      // Interpolate Mobile -> Tablet
-      // Guard against p2 <= p1
-      if (p2 <= p1) return tablet;
-      final t = (width - p1) / (p2 - p1);
-      return lerpDouble(mobile, tablet, t.clamp(0.0, 1.0))!;
-    } else {
-      // Interpolate Tablet -> Desktop
-      // Guard against p3 <= p2
-      if (p3 <= p2) return desktop;
-      final t = (width - p2) / (p3 - p2);
-      return lerpDouble(tablet, desktop, t.clamp(0.0, 1.0))!;
+    // A custom design range may exclude the tablet anchor.
+    if (p2 <= p1 || p2 >= p3) {
+      return lerpDouble(mobile, desktop, (width - p1) / (p3 - p1))!;
     }
+    if (width < p2) {
+      return lerpDouble(mobile, tablet, (width - p1) / (p2 - p1))!;
+    }
+    return lerpDouble(tablet, desktop, (width - p2) / (p3 - p2))!;
   }
 }

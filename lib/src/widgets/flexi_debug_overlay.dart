@@ -19,22 +19,21 @@ class FlexiDebugOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     if (kReleaseMode) return child;
 
-    return Directionality(
+    return Stack(
       textDirection: TextDirection.ltr,
-      child: Stack(
-        children: [
-          child,
-          Positioned(
-            top: 0,
-            right: 0,
-            child: IgnorePointer(
-              child: SafeArea(
-                child: _OverlayContent(),
-              ),
+      children: [
+        child,
+        Positioned(
+          top: 0,
+          right: 0,
+          child: IgnorePointer(
+            child: SafeArea(
+              child: Directionality(
+                  textDirection: TextDirection.ltr, child: _OverlayContent()),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -44,9 +43,8 @@ class _OverlayContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = FlexiConfig.of(context).data;
 
-    final config = data.deviceTypeConfig;
-    final scaleW = data.screenWidth / config.designMinWidth;
-    final scaleH = data.screenHeight / config.designMinHeight;
+    final scaleW = 1.rw(context);
+    final scaleH = 1.rh(context);
 
     return Container(
       margin: const EdgeInsets.all(8),

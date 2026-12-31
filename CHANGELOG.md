@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.2 (2026-12-31)
+
+- Preserve text field state when accessibility text scaling crosses the `FlexiTextClamp` limit.
+- Support `FlexiGrid` as direct `AlertDialog` content during intrinsic width measurement.
+- Apply window padding only along full-window axes in parent-constrained layouts. Use `FlexiConfig.safePadding` to specify local insets for edge panels.
+- Avoid rebuilding consumers when spacing, typography or icon settings are recreated with equivalent values.
+- Fix interpolation for fractional width ranges and tablet anchors outside the design range.
+- Preserve app text direction under the debug overlay and show scales for the configured design target.
+
 ## 1.3.1 (2026-12-31)
 
 - Applied Dart formatting to ten library files. The public API and runtime behavior are unchanged.
