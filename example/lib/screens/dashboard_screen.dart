@@ -99,36 +99,61 @@ class _MetricsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const metrics = [
+      _MetricItem(
+        label: 'Revenue',
+        value: '\$42.5k',
+        icon: Icons.payments,
+        color: Colors.green,
+      ),
+      _MetricItem(
+        label: 'Users',
+        value: '1.2k',
+        icon: Icons.people,
+        color: Colors.blue,
+      ),
+      _MetricItem(
+        label: 'Churn',
+        value: '2.4%',
+        icon: Icons.trending_down,
+        color: Colors.red,
+      ),
+      _MetricItem(
+        label: 'Uptime',
+        value: '99.9%',
+        icon: Icons.cloud_done,
+        color: Colors.orange,
+      ),
+    ];
+    final gap = FlexiSpacing.m(context);
+    final minWidth = 150.aw(220, context);
+    final scale = MediaQuery.textScalerOf(context);
+    // Let enlarged text determine card height instead of clipping a fixed grid.
+    if (scale.scale(12) > 12 || scale.scale(24) > 24) {
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final columns =
+              ((constraints.maxWidth + gap) /
+                      (minWidth * (scale.scale(12) / 12) + gap))
+                  .floor()
+                  .clamp(1, metrics.length);
+          final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final metric in metrics)
+                SizedBox(width: width, child: metric),
+            ],
+          );
+        },
+      );
+    }
     return FlexiGrid(
-      minItemWidth: 150.aw(220, context),
-      spacing: FlexiSpacing.m(context),
-      childAspectRatio: context.flexi.isMobile ? 1.05 : 1.4,
-      children: const [
-        _MetricItem(
-          label: 'Revenue',
-          value: '\$42.5k',
-          icon: Icons.payments,
-          color: Colors.green,
-        ),
-        _MetricItem(
-          label: 'Users',
-          value: '1.2k',
-          icon: Icons.people,
-          color: Colors.blue,
-        ),
-        _MetricItem(
-          label: 'Churn',
-          value: '2.4%',
-          icon: Icons.trending_down,
-          color: Colors.red,
-        ),
-        _MetricItem(
-          label: 'Uptime',
-          value: '99.9%',
-          icon: Icons.cloud_done,
-          color: Colors.orange,
-        ),
-      ],
+      minItemWidth: minWidth,
+      spacing: gap,
+      childAspectRatio: context.flexi.isMobile ? 1.05 : 1.15,
+      children: metrics,
     );
   }
 }
@@ -195,7 +220,6 @@ class _PerformanceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveCard(
       child: Container(
-        height: 200.rh(context), // Adaptive height
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -203,15 +227,15 @@ class _PerformanceCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(FlexiSpacing.l(context)),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
               children: [
-                const Expanded(
-                  child: Text(
-                    'Conversion Rate',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                const Text(
+                  'Conversion Rate',
+                  style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 Text(
                   '+12.5%',
@@ -224,7 +248,8 @@ class _PerformanceCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             // Mock chart
-            Expanded(
+            SizedBox(
+              height: 160.rh(context).clamp(80, 180),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: List.generate(7, (index) {

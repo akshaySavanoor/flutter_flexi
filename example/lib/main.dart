@@ -128,6 +128,7 @@ class _MainShellState extends State<MainShell> {
         body: Row(
           children: [
             NavigationRail(
+              scrollable: true,
               extended: extended,
               selectedIndex: _selectedIndex,
               onDestinationSelected: (index) =>
