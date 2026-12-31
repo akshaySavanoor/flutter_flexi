@@ -46,7 +46,7 @@ class FlexiTextClamp extends StatelessWidget {
       maxScaleFactor: maxScaleFactor,
     );
 
-    if (data.textScaler == clampedScale) return child;
+    // Keep the same subtree when the system scale crosses the cap.
 
     return MediaQuery(
       data: data.copyWith(textScaler: clampedScale),

@@ -10,7 +10,7 @@
 flutter pub add flexi_ui
 ```
 
-Flexi UI 1.3.1 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.1` in your `pubspec.yaml` or run the command above.
+Flexi UI 1.3.2 requires Flutter 3.16 or later and Dart 3.2 or later. To use the lazy grid, set `flexi_ui: ^1.3.2` in your `pubspec.yaml` or run the command above.
 
 Upgrading from 1.2.x? Review the [1.3.0 upgrade notes](CHANGELOG.md) for changes to text scaling, grid spacing and unbounded layouts.
 
@@ -152,9 +152,11 @@ Widget buildPreview() {
 
 With those constraints the inner box measures 60 × 40. The `Builder` supplies a context below the card. An unbounded axis uses a scale of one. Give the card a finite height if it must scale vertically inside a list.
 
+With `useParentConstraints: true`, safe blocks inherit window padding only on axes that span the window. A centered panel narrower than the window uses its entire width. For a panel that overlaps a cutout, pass the overlap in local coordinates, for example `safePadding: const EdgeInsets.only(left: 12)`. This replaces the inherited padding on both axes.
+
 ## Responsive grids
 
-Use `FlexiGrid` for a small set of widgets inside a scrolling page. It sizes itself to its contents and disables its own scrolling.
+Use `FlexiGrid` for a small set of widgets inside a scrolling page. It sizes itself to its contents and disables its own scrolling. Inside an `AlertDialog`, set `scrollable: true` if the rows may exceed the available height.
 
 ```dart
 Widget buildSummary(List<Widget> tiles) {
@@ -209,7 +211,7 @@ Use normal Flutter constraints for structure. Choose one scaling method for each
 
 The default design range is 360 × 480 to 1440 × 1024. Set `designMinWidth`, `designMinHeight`, `designMaxWidth` and `designMaxHeight` on `FlexiConfig` to match your designs. The default `TargetDeviceType.mobilePortrait` uses the minimum dimensions for `rw` and `rh`. The desktop target uses the maximum dimensions.
 
-For a smooth value across three widths, use `FlexiFluid3`. Its default anchors are 360, 768 and 1440. These correspond to the minimum design width, landscape mobile breakpoint and maximum design width. Keep the middle anchor inside the design range.
+For a smooth value across three widths, use `FlexiFluid3`. Its default anchors are 360, 768 and 1440. These correspond to the minimum design width, landscape mobile breakpoint and maximum design width. If the middle anchor falls on or outside either endpoint, Flexi UI interpolates directly between the mobile and desktop values.
 
 ```dart
 final gutter = const FlexiFluid3(

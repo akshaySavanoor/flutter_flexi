@@ -80,7 +80,7 @@ extension AdaptiveWidthExtension on Tuple2<num, num> {
     return smallScreenValue +
         (largeScreenValue - smallScreenValue) *
             (data.screenWidth - minWidth) /
-            max(1.0, divisor);
+            divisor;
   }
 
   /// Scales two values (representing a small-screen dimension) to the current
