@@ -27,3 +27,7 @@ key.properties
 *.heapsnapshot
 *.devtools
 *.log
+
+# Repository-only verification tools
+tool/
+benchmark/

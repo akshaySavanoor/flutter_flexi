@@ -30,3 +30,9 @@ flutter pub get
 flutter analyze --no-pub lib test
 flutter test --no-pub
 ```
+
+## Adaptive layout checks
+
+Run `flutter test test/window_test.dart test/localized_display_test.dart test/dashboard_layout_test.dart` here. These tests resize a Flutter view, change its pixel ratio, simulate a hinge, validate labeled tap targets in Arabic, German and Japanese at 200% text size, and exercise the dashboard at six sizes and three text scales. The test labels are fixtures. Apps supply their own translations.
+
+For manual foldable testing, use a device or emulator that reports display features. Fold and unfold with a selection active, check the keyboard on both sides and verify reading order with a screen reader. For multiple windows, resize each host view independently and close one while the other is in use.

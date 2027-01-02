@@ -1,0 +1,331 @@
+AdaptiveHeightExtension: double ah ( BuildContext context )
+AdaptiveSizeProvider: double fh ( BuildContext context )
+AdaptiveSizeProvider: double fw ( BuildContext context )
+AdaptiveWidthExtension: double aw ( BuildContext context )
+AdaptiveWidthExtension: double d ( BuildContext context )
+BreakpointExtension: T v ( BuildContext context )
+BreakpointValue: T resolve ( BuildContext context )
+BreakpointValue: const BreakpointValue ( { required this . mobile , this . tablet , this . desktop } )
+BreakpointValue: final T ? desktop ;
+BreakpointValue: final T ? tablet ;
+BreakpointValue: final T mobile ;
+DeviceTypeConfig: bool get isDesktop
+DeviceTypeConfig: bool get isMobileLandscape
+DeviceTypeConfig: bool get isMobilePortrait
+DeviceTypeConfig: bool get isTablet
+DeviceTypeConfig: bool get isTabletLandscape
+DeviceTypeConfig: bool operator == ( Object other )
+DeviceTypeConfig: const DeviceTypeConfig ( { required this . screenInfo , required this . designMinWidth , required this . designMaxWidth , required this . designMinHeight , required this . designMaxHeight , required this . targetDeviceType } )
+DeviceTypeConfig: final ScreenInfo screenInfo ;
+DeviceTypeConfig: final TargetDeviceType targetDeviceType ;
+DeviceTypeConfig: final double designMaxHeight ;
+DeviceTypeConfig: final double designMaxWidth ;
+DeviceTypeConfig: final double designMinHeight ;
+DeviceTypeConfig: final double designMinWidth ;
+DeviceTypeConfig: int get hashCode
+Flexi: static ScreenAdaptiveData of ( BuildContext context , { FlexiAspect ? aspect } )
+Flexi: static ScreenAdaptiveData read ( BuildContext context )
+Flexi: static ScreenAdaptiveData watch ( BuildContext context , { FlexiAspect ? aspect } )
+Flexi: static double heightOf ( BuildContext context )
+Flexi: static double widthOf ( BuildContext context )
+FlexiAdaptiveNav: Widget build ( BuildContext context )
+FlexiAdaptiveNav: const FlexiAdaptiveNav ( { super . key , required this . mobile , required this . desktop , this . tablet } )
+FlexiAdaptiveNav: final Widget ? tablet ;
+FlexiAdaptiveNav: final Widget desktop ;
+FlexiAdaptiveNav: final Widget mobile ;
+FlexiAspect values: width, height, pixelRatio, breakpoint, implicit
+FlexiBreakpoint values: mobilePortrait, mobileLandscape, tablet, desktop
+FlexiBreakpointStrategy values: orientationAware, widthOnly
+FlexiCircle: Widget build ( BuildContext context )
+FlexiCircle: const FlexiCircle ( { super . key , required this . size , this . child , this . color } )
+FlexiCircle: final Color ? color ;
+FlexiCircle: final Widget ? child ;
+FlexiCircle: final double size ;
+FlexiConfig: Widget build ( BuildContext context )
+FlexiConfig: const FlexiConfig ( { super . key , required this . child , this . designMinWidth = 360 , this . designMaxWidth = 1440 , this . designMinHeight = 480 , this . designMaxHeight = 1024 , this . mobilePortraitBreakpoint = 600 , this . mobileLandscapeBreakpoint = 768 , this . tabletLandscapeBreakpoint = 1100 , this . breakpointStrategy = FlexiBreakpointStrategy . orientationAware , this . targetDevice = TargetDeviceType . mobilePortrait , this . useParentConstraints = false , this . safePadding , this . showDebugOverlay = false , this . allowImplicitRebuilds = false , this . spacing = FlexiSpacingConfig . defaultConfig , this . typography = FlexiTypographyConfig . defaultConfig , this . icons = FlexiIconConfig . defaultConfig } )
+FlexiConfig: final EdgeInsets ? safePadding ;
+FlexiConfig: final FlexiBreakpointStrategy breakpointStrategy ;
+FlexiConfig: final FlexiIconConfig icons ;
+FlexiConfig: final FlexiSpacingConfig spacing ;
+FlexiConfig: final FlexiTypographyConfig typography ;
+FlexiConfig: final TargetDeviceType targetDevice ;
+FlexiConfig: final Widget child ;
+FlexiConfig: final bool allowImplicitRebuilds ;
+FlexiConfig: final bool showDebugOverlay ;
+FlexiConfig: final bool useParentConstraints ;
+FlexiConfig: final double designMaxHeight ;
+FlexiConfig: final double designMaxWidth ;
+FlexiConfig: final double designMinHeight ;
+FlexiConfig: final double designMinWidth ;
+FlexiConfig: final double mobileLandscapeBreakpoint ;
+FlexiConfig: final double mobilePortraitBreakpoint ;
+FlexiConfig: final double tabletLandscapeBreakpoint ;
+FlexiConfig: static FlexiInheritedWidget of ( BuildContext context , { FlexiAspect ? aspect } )
+FlexiContext: FlexiHelper get flexi
+FlexiDebugOverlay: Widget build ( BuildContext context )
+FlexiDebugOverlay: const FlexiDebugOverlay ( { super . key , required this . child } )
+FlexiDebugOverlay: final Widget child ;
+FlexiDisplay: Widget build ( BuildContext context )
+FlexiDisplay: const FlexiDisplay ( { super . key , required this . builder } )
+FlexiDisplay: final FlexiPaneBuilder builder ;
+FlexiDisplay: static List < Rect > panesOf ( MediaQueryData media , TextDirection direction )
+FlexiFluid3: bool operator == ( Object other )
+FlexiFluid3: const FlexiFluid3 ( { required this . mobile , required this . tablet , required this . desktop } )
+FlexiFluid3: double resolve ( BuildContext context )
+FlexiFluid3: final double desktop ;
+FlexiFluid3: final double mobile ;
+FlexiFluid3: final double tablet ;
+FlexiFluid3: int get hashCode
+FlexiGrid: Widget build ( BuildContext context )
+FlexiGrid: const FlexiGrid ( { super . key , required this . minItemWidth , this . spacing = 0.0 , this . childAspectRatio = 1.0 , required this . children } )
+FlexiGrid: final List < Widget > children ;
+FlexiGrid: final double childAspectRatio ;
+FlexiGrid: final double minItemWidth ;
+FlexiGrid: final double spacing ;
+FlexiHelper: FlexiBreakpoint get breakpoint
+FlexiHelper: FlexiHelper ( this . _context )
+FlexiHelper: Orientation get orientation
+FlexiHelper: Size get screenSize
+FlexiHelper: TargetDeviceType get deviceType
+FlexiHelper: bool get isDesktop
+FlexiHelper: bool get isLandscape
+FlexiHelper: bool get isMobile
+FlexiHelper: bool get isPortrait
+FlexiHelper: bool get isTablet
+FlexiHelper: double ah ( num min , num max )
+FlexiHelper: double aw ( num min , num max )
+FlexiHelper: double fh ( num value )
+FlexiHelper: double fs ( num value )
+FlexiHelper: double fw ( num value )
+FlexiHelper: double get devicePixelRatio
+FlexiHelper: double get screenHeight
+FlexiHelper: double get screenWidth
+FlexiHelper: double h ( num fraction )
+FlexiHelper: double rh ( num value )
+FlexiHelper: double rw ( num value )
+FlexiHelper: double w ( num fraction )
+FlexiIconConfig: bool operator == ( Object other )
+FlexiIconConfig: const FlexiIconConfig ( { required this . s , required this . m , required this . l } )
+FlexiIconConfig: final FlexiFluid3 l ;
+FlexiIconConfig: final FlexiFluid3 m ;
+FlexiIconConfig: final FlexiFluid3 s ;
+FlexiIconConfig: int get hashCode
+FlexiIconConfig: static const defaultConfig = FlexiIconConfig ( s : FlexiFluid3 ( mobile : 16 , tablet : 18 , desktop : 20 ) , m : FlexiFluid3 ( mobile : 20 , tablet : 22 , desktop : 24 ) , l : FlexiFluid3 ( mobile : 24 , tablet : 28 , desktop : 32 ) ) ;
+FlexiIconSize: static double l ( BuildContext context )
+FlexiIconSize: static double m ( BuildContext context )
+FlexiIconSize: static double s ( BuildContext context )
+FlexiInheritedWidget: bool updateShouldNotify ( FlexiInheritedWidget oldWidget )
+FlexiInheritedWidget: bool updateShouldNotifyDependent ( FlexiInheritedWidget oldWidget , Set < FlexiAspect > dependencies )
+FlexiInheritedWidget: const FlexiInheritedWidget ( { super . key , required this . data , required this . spacing , required this . typography , required this . icons , required this . allowImplicitRebuilds , required super . child } )
+FlexiInheritedWidget: final FlexiIconConfig icons ;
+FlexiInheritedWidget: final FlexiSpacingConfig spacing ;
+FlexiInheritedWidget: final FlexiTypographyConfig typography ;
+FlexiInheritedWidget: final ScreenAdaptiveData data ;
+FlexiInheritedWidget: final bool allowImplicitRebuilds ;
+FlexiInheritedWidget: static ScreenAdaptiveData ? of ( BuildContext context , { FlexiAspect ? aspect } )
+FlexiLayout: Widget build ( BuildContext context )
+FlexiLayout: const FlexiLayout ( { super . key , required this . mobile , this . tablet , this . desktop } )
+FlexiLayout: final Widget ? desktop ;
+FlexiLayout: final Widget ? tablet ;
+FlexiLayout: final Widget mobile ;
+FlexiMaxWidth: Widget build ( BuildContext context )
+FlexiMaxWidth: const FlexiMaxWidth ( { super . key , required this . child , this . maxWidth = 1200 , this . alignment = Alignment . center } )
+FlexiMaxWidth: final AlignmentGeometry alignment ;
+FlexiMaxWidth: final Widget child ;
+FlexiMaxWidth: final double maxWidth ;
+FlexiMinTapTarget: Widget build ( BuildContext context )
+FlexiMinTapTarget: const FlexiMinTapTarget ( { super . key , required this . child , this . minSize = 48.0 } )
+FlexiMinTapTarget: final Widget child ;
+FlexiMinTapTarget: final double minSize ;
+FlexiMotion: static Duration durationLong ( BuildContext context )
+FlexiMotion: static Duration durationMedium ( BuildContext context )
+FlexiMotion: static Duration durationShort ( BuildContext context )
+FlexiRadius: double fr ( BuildContext context )
+FlexiSafeScaling: double fs ( BuildContext context )
+FlexiSliverGrid: Widget build ( BuildContext context )
+FlexiSliverGrid: const FlexiSliverGrid ( { super . key , required this . minItemWidth , required this . itemCount , required this . itemBuilder , this . spacing = 0 , this . childAspectRatio = 1 , this . findChildIndexCallback } )
+FlexiSliverGrid: final ChildIndexGetter ? findChildIndexCallback ;
+FlexiSliverGrid: final IndexedWidgetBuilder itemBuilder ;
+FlexiSliverGrid: final double childAspectRatio ;
+FlexiSliverGrid: final double minItemWidth ;
+FlexiSliverGrid: final double spacing ;
+FlexiSliverGrid: final int itemCount ;
+FlexiSpacing: static double l ( BuildContext context )
+FlexiSpacing: static double m ( BuildContext context )
+FlexiSpacing: static double s ( BuildContext context )
+FlexiSpacing: static double xl ( BuildContext context )
+FlexiSpacing: static double xs ( BuildContext context )
+FlexiSpacing: static double xxl ( BuildContext context )
+FlexiSpacingConfig: bool operator == ( Object other )
+FlexiSpacingConfig: const FlexiSpacingConfig ( { required this . xs , required this . s , required this . m , required this . l , required this . xl , required this . xxl } )
+FlexiSpacingConfig: final FlexiFluid3 l ;
+FlexiSpacingConfig: final FlexiFluid3 m ;
+FlexiSpacingConfig: final FlexiFluid3 s ;
+FlexiSpacingConfig: final FlexiFluid3 xl ;
+FlexiSpacingConfig: final FlexiFluid3 xs ;
+FlexiSpacingConfig: final FlexiFluid3 xxl ;
+FlexiSpacingConfig: int get hashCode
+FlexiSpacingConfig: static const defaultConfig = FlexiSpacingConfig ( xs : FlexiFluid3 ( mobile : 4 , tablet : 6 , desktop : 8 ) , s : FlexiFluid3 ( mobile : 8 , tablet : 10 , desktop : 12 ) , m : FlexiFluid3 ( mobile : 16 , tablet : 20 , desktop : 24 ) , l : FlexiFluid3 ( mobile : 24 , tablet : 30 , desktop : 36 ) , xl : FlexiFluid3 ( mobile : 32 , tablet : 40 , desktop : 48 ) , xxl : FlexiFluid3 ( mobile : 48 , tablet : 60 , desktop : 72 ) ) ;
+FlexiStroke: double fStroke ( BuildContext context )
+FlexiTextClamp: Widget build ( BuildContext context )
+FlexiTextClamp: const FlexiTextClamp ( { super . key , required this . child , this . maxScaleFactor = 1.3 } )
+FlexiTextClamp: final Widget child ;
+FlexiTextClamp: final double maxScaleFactor ;
+FlexiTextStyles: static TextStyle body ( BuildContext context )
+FlexiTextStyles: static TextStyle h1 ( BuildContext context )
+FlexiTextStyles: static TextStyle h2 ( BuildContext context )
+FlexiTextStyles: static TextStyle h3 ( BuildContext context )
+FlexiTextStyles: static TextStyle small ( BuildContext context )
+FlexiTypographyConfig: bool operator == ( Object other )
+FlexiTypographyConfig: const FlexiTypographyConfig ( { required this . h1 , required this . h2 , required this . h3 , required this . body , required this . small } )
+FlexiTypographyConfig: final FlexiFluid3 body ;
+FlexiTypographyConfig: final FlexiFluid3 h1 ;
+FlexiTypographyConfig: final FlexiFluid3 h2 ;
+FlexiTypographyConfig: final FlexiFluid3 h3 ;
+FlexiTypographyConfig: final FlexiFluid3 small ;
+FlexiTypographyConfig: int get hashCode
+FlexiTypographyConfig: static const defaultConfig = FlexiTypographyConfig ( h1 : FlexiFluid3 ( mobile : 32 , tablet : 40 , desktop : 48 ) , h2 : FlexiFluid3 ( mobile : 24 , tablet : 30 , desktop : 36 ) , h3 : FlexiFluid3 ( mobile : 20 , tablet : 24 , desktop : 28 ) , body : FlexiFluid3 ( mobile : 14 , tablet : 16 , desktop : 18 ) , small : FlexiFluid3 ( mobile : 12 , tablet : 13 , desktop : 14 ) ) ;
+FlexiVisibility: Widget build ( BuildContext context )
+FlexiVisibility: const FlexiVisibility ( { this . maintainState = false , super . key , required this . child , this . mobile = true , this . tablet = true , this . desktop = true } )
+FlexiVisibility: final Widget child ;
+FlexiVisibility: final bool desktop ;
+FlexiVisibility: final bool maintainState ;
+FlexiVisibility: final bool mobile ;
+FlexiVisibility: final bool tablet ;
+FlexiWindow: Widget build ( BuildContext context )
+FlexiWindow: const FlexiWindow ( { super . key , required this . view , required this . child , this . breakpointStrategy = FlexiBreakpointStrategy . orientationAware } )
+FlexiWindow: final FlexiBreakpointStrategy breakpointStrategy ;
+FlexiWindow: final Widget child ;
+FlexiWindow: final ui . FlutterView view ;
+ResponsiveCard: Widget build ( BuildContext context )
+ResponsiveCard: const ResponsiveCard ( { super . key , required this . child , this . targetWidth = 300 , this . targetHeight = 400 } )
+ResponsiveCard: final Widget child ;
+ResponsiveCard: final double targetHeight ;
+ResponsiveCard: final double targetWidth ;
+ResponsiveCardData: bool operator == ( Object other )
+ResponsiveCardData: const ResponsiveCardData ( { required this . currentParentWidth , required this . currentParentHeight , this . targetParentWidth = 300 , this . targetParentHeight = 400 } )
+ResponsiveCardData: final double currentParentHeight ;
+ResponsiveCardData: final double currentParentWidth ;
+ResponsiveCardData: final double targetParentHeight ;
+ResponsiveCardData: final double targetParentWidth ;
+ResponsiveCardData: int get hashCode
+ResponsiveInheritedModel: bool updateShouldNotify ( ResponsiveInheritedModel oldWidget )
+ResponsiveInheritedModel: bool updateShouldNotifyDependent ( ResponsiveInheritedModel oldWidget , Set < FlexiAspect > dependencies )
+ResponsiveInheritedModel: const ResponsiveInheritedModel ( { super . key , required this . data , required super . child } )
+ResponsiveInheritedModel: final ResponsiveCardData data ;
+ResponsiveInheritedModel: static ResponsiveCardData ? of ( BuildContext context , { FlexiAspect ? aspect } )
+ResponsiveLayout: Widget build ( BuildContext context )
+ResponsiveLayout: const ResponsiveLayout ( { super . key , required this . child , this . targetWidth = 300 , this . targetHeight = 400 } )
+ResponsiveLayout: final Widget child ;
+ResponsiveLayout: final double targetHeight ;
+ResponsiveLayout: final double targetWidth ;
+ScreenAdaptiveData: bool operator == ( Object other )
+ScreenAdaptiveData: const ScreenAdaptiveData ( { required this . screenWidth , required this . screenHeight , required this . orientation , required this . devicePixelRatio , required this . blockSizeHorizontal , required this . blockSizeVertical , required this . safeBlockHorizontal , required this . safeBlockVertical , required this . deviceTypeConfig , required this . breakpoint } )
+ScreenAdaptiveData: final DeviceTypeConfig deviceTypeConfig ;
+ScreenAdaptiveData: final FlexiBreakpoint breakpoint ;
+ScreenAdaptiveData: final Orientation orientation ;
+ScreenAdaptiveData: final double blockSizeHorizontal ;
+ScreenAdaptiveData: final double blockSizeVertical ;
+ScreenAdaptiveData: final double devicePixelRatio ;
+ScreenAdaptiveData: final double safeBlockHorizontal ;
+ScreenAdaptiveData: final double safeBlockVertical ;
+ScreenAdaptiveData: final double screenHeight ;
+ScreenAdaptiveData: final double screenWidth ;
+ScreenAdaptiveData: int get hashCode
+ScreenInfo: FlexiBreakpoint get breakpoint
+ScreenInfo: bool operator == ( Object other )
+ScreenInfo: const ScreenInfo ( { this . breakpointStrategy = FlexiBreakpointStrategy . orientationAware , required this . width , required this . height , required this . mobilePortraitBreakpoint , required this . mobileLandscapeBreakpoint , required this . tabletLandscapeBreakpoint , required this . orientation } )
+ScreenInfo: final FlexiBreakpointStrategy breakpointStrategy ;
+ScreenInfo: final Orientation orientation ;
+ScreenInfo: final double height ;
+ScreenInfo: final double mobileLandscapeBreakpoint ;
+ScreenInfo: final double mobilePortraitBreakpoint ;
+ScreenInfo: final double tabletLandscapeBreakpoint ;
+ScreenInfo: final double width ;
+ScreenInfo: int get hashCode
+SizeExtension: double ah ( num max , BuildContext context )
+SizeExtension: double aw ( num max , BuildContext context )
+SizeExtension: double h ( BuildContext context )
+SizeExtension: double rh ( BuildContext context )
+SizeExtension: double rw ( BuildContext context )
+SizeExtension: double w ( BuildContext context )
+TargetDeviceType values: mobilePortrait, desktop
+class BreakpointValue < T >
+class DeviceTypeConfig
+class Flexi
+class FlexiAdaptiveNav extends StatelessWidget
+class FlexiCircle extends StatelessWidget
+class FlexiConfig extends StatelessWidget
+class FlexiDebugOverlay extends StatelessWidget
+class FlexiDisplay extends StatelessWidget
+class FlexiFluid3
+class FlexiGrid extends StatelessWidget
+class FlexiHelper
+class FlexiIconConfig
+class FlexiIconSize
+class FlexiInheritedWidget extends InheritedModel < FlexiAspect >
+class FlexiLayout extends StatelessWidget
+class FlexiMaxWidth extends StatelessWidget
+class FlexiMinTapTarget extends StatelessWidget
+class FlexiMotion
+class FlexiSliverGrid extends StatelessWidget
+class FlexiSpacing
+class FlexiSpacingConfig
+class FlexiTextClamp extends StatelessWidget
+class FlexiTextStyles
+class FlexiTypographyConfig
+class FlexiVisibility extends StatelessWidget
+class FlexiWindow extends StatelessWidget
+class ResponsiveCard extends StatelessWidget
+class ResponsiveCardData
+class ResponsiveInheritedModel extends InheritedModel < FlexiAspect >
+class ResponsiveLayout extends StatelessWidget
+class ScreenAdaptiveData
+class ScreenInfo
+enum FlexiAspect
+enum FlexiBreakpoint
+enum FlexiBreakpointStrategy
+enum TargetDeviceType
+export 'package:tuple/tuple.dart' ;
+export 'src/config/breakpoint_value.dart' ;
+export 'src/config/device_type_config.dart' ;
+export 'src/config/flexi_design_config.dart' ;
+export 'src/config/flexi_fluid_3.dart' ;
+export 'src/config/responsive_card_config_provider.dart' ;
+export 'src/config/responsive_card_data.dart' ;
+export 'src/config/screen_adaptive_config_provider.dart' ;
+export 'src/config/screen_adaptive_data.dart' ;
+export 'src/constants/constants.dart' ;
+export 'src/constants/flexi_aspect.dart' ;
+export 'src/constants/flexi_breakpoint.dart' ;
+export 'src/extensions/flexi_context_extensions.dart' ;
+export 'src/extensions/flexi_radius_extension.dart' ;
+export 'src/extensions/flexi_safe_scaling.dart' ;
+export 'src/extensions/flexi_stroke_extension.dart' ;
+export 'src/theme/flexi_icon_size.dart' ;
+export 'src/theme/flexi_motion.dart' ;
+export 'src/theme/flexi_spacing.dart' ;
+export 'src/theme/flexi_text_styles.dart' ;
+export 'src/widgets/flexi_accessibility.dart' ;
+export 'src/widgets/flexi_adaptive_nav.dart' ;
+export 'src/widgets/flexi_circle.dart' ;
+export 'src/widgets/flexi_config.dart' ;
+export 'src/widgets/flexi_debug_overlay.dart' ;
+export 'src/widgets/flexi_display.dart' ;
+export 'src/widgets/flexi_grid.dart' ;
+export 'src/widgets/flexi_layout.dart' ;
+export 'src/widgets/flexi_max_width.dart' ;
+export 'src/widgets/flexi_visibility.dart' ;
+export 'src/widgets/responsive_card.dart' ;
+export 'src/widgets/responsive_inherited_model.dart' ;
+export 'src/widgets/responsive_layout.dart' ;
+extension AdaptiveHeightExtension on Tuple2 < num , num >
+extension AdaptiveSizeProvider on num
+extension AdaptiveWidthExtension on Tuple2 < num , num >
+extension BreakpointExtension < T > on BreakpointValue < T >
+extension FlexiContext on BuildContext
+extension FlexiRadius on num
+extension FlexiSafeScaling on num
+extension FlexiStroke on num
+extension SizeExtension on num
+typedef FlexiPaneBuilder = Widget Function ( BuildContext context , int index , int count , Rect bounds ) ;

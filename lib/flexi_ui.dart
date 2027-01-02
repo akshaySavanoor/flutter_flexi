@@ -2,7 +2,8 @@
 ///
 /// Place [FlexiConfig] above your app and use [FlexiLayout] to select a page
 /// for the available space. Use [ResponsiveLayout] to size individual components
-/// and [FlexiSliverGrid] for a scrolling collection.
+/// and [FlexiSliverGrid] for a scrolling collection. Use [FlexiDisplay] for
+/// foldable panes and [FlexiWindow] for host-provided Flutter views.
 library flexi_ui;
 
 export 'package:tuple/tuple.dart';
@@ -31,6 +32,7 @@ export 'src/widgets/flexi_adaptive_nav.dart';
 export 'src/widgets/flexi_circle.dart';
 export 'src/widgets/flexi_config.dart';
 export 'src/widgets/flexi_debug_overlay.dart';
+export 'src/widgets/flexi_display.dart';
 export 'src/widgets/flexi_grid.dart';
 export 'src/widgets/flexi_layout.dart';
 export 'src/widgets/flexi_max_width.dart';

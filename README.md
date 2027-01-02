@@ -10,7 +10,7 @@
 flutter pub add flexi_ui
 ```
 
-Flexi UI requires Flutter 3.16 or later and Dart 3.2 or later. The examples below describe the 1.4.0 development branch. For the latest published API, see [pub.dev](https://pub.dev/packages/flexi_ui).
+Flexi UI requires Flutter 3.16 or later and Dart 3.2 or later. This branch documents 1.4.0 in development. The install command fetches the published release. To try the new features before release, run the example from this checkout. For the latest published API, see [pub.dev](https://pub.dev/packages/flexi_ui).
 
 Upgrading from 1.2.x? Review the [1.3.0 upgrade notes](CHANGELOG.md) for changes to text scaling, grid spacing and unbounded layouts.
 
@@ -80,7 +80,9 @@ The example dashboard uses a side rail on wide windows and bottom navigation on 
 | Fit a card, dialog, sidebar or split view | [Parent constraints](#forms-dialogs-and-split-views) |
 | Lay out dashboard tiles or a long catalog | [Responsive grids](#responsive-grids) |
 | Adjust padding, typography, icons or dimensions | [Sizing](#screen-and-component-sizing) |
-| Handle text scaling, keyboards and hinges | [Accessibility and device features](#accessibility-and-device-features) |
+| Split content around a hinge | [FlexiDisplay](#foldable-screens) |
+| Host separate Flutter views | [FlexiWindow](#multiple-windows) |
+| Handle text scaling and keyboards | [Accessibility and device features](#accessibility-and-device-features) |
 
 ## Breakpoints and adaptive navigation
 
@@ -139,6 +141,66 @@ final visibleActions = const BreakpointValue<int>(
   desktop: 6,
 ).v(context);
 ```
+
+## Foldable screens
+
+Use `FlexiDisplay` for a window that may have a hinge or a half-open fold. Place it below `FlexiConfig` and `Directionality` in a full-window route. Put `SafeArea` and any `Scaffold` inside each pane. For a sidebar or a dialog, use [parent constraints](#forms-dialogs-and-split-views) instead.
+
+```dart
+Widget inbox(Widget messages, Widget details) {
+  return FlexiDisplay(
+    builder: (context, index, count, bounds) {
+      if (count == 1) {
+        return SafeArea(
+          child: FlexiLayout(
+            mobile: messages,
+            tablet: Row(children: [
+              Expanded(child: messages),
+              Expanded(child: details),
+            ]),
+          ),
+        );
+      }
+      return SafeArea(
+        child: switch (index) {
+          0 => messages,
+          1 => details,
+          _ => const SizedBox.shrink(),
+        },
+      );
+    },
+  );
+}
+```
+
+- A vertical hinge puts messages on the leading side, including the right side in Arabic. A horizontal fold puts them above the details. A flat, zero-width fold keeps one pane.
+- Each builder receives its zero-based index, pane count and rectangle in window coordinates. `context.flexi` and `MediaQuery.sizeOf(context)` report the pane size. Design settings and breakpoints come from the enclosing config.
+- Only full-span barriers split the window. Cutouts stay in the local media data. Keep selections, controllers and drafts above the display if they must survive folding. A pane may be removed.
+- Use `FlexiDisplay.panesOf(MediaQuery.of(context), Directionality.of(context))` to inspect rectangles without building a layout.
+
+## Multiple windows
+
+A normal app already has a view. Wrap the app with `FlexiConfig` and Flutter will report resizes, including split-screen changes. When a host supplies multiple Flutter views, mount one `FlexiWindow` per view under a `ViewCollection` using `runWidget`.
+
+```dart
+import 'dart:ui' show FlutterView;
+
+Widget windows(Iterable<FlutterView> views) {
+  return ViewCollection(
+    views: [
+      for (final view in views)
+        FlexiWindow(
+          key: ObjectKey(view),
+          view: view,
+          breakpointStrategy: FlexiBreakpointStrategy.widthOnly,
+          child: const InboxApp(),
+        ),
+    ],
+  );
+}
+```
+
+This snippet reuses `InboxApp` from the first example. Supply a nonempty view list, rebuild it when the host adds or removes views, and keep a stable key per view. The host creates the operating system windows. Each window has its own size, pixel ratio and responsive subscriptions. Avoid wrapping an existing `runApp` root in another view.
 
 ## Forms, dialogs and split views
 
@@ -288,7 +350,7 @@ Pass `FlexiSpacingConfig`, `FlexiTypographyConfig` and `FlexiIconConfig` to the 
 - **Large text**. Let text wrap and allow controls to grow. `FlexiTextStyles` returns base font sizes. Flutter's `Text` applies the system scale. Pass `MediaQuery.textScalerOf(context)` explicitly to a custom `TextPainter`. Limit `FlexiTextClamp` to individual elements where a cap is justified.
 - **Touch and keyboard**. `FlexiMinTapTarget` reserves 48 × 48 by default. Put an opaque gesture detector outside it to include the padding in hit testing. Prefer standard buttons for built-in focus, semantics and keyboard activation.
 - **Insets and keyboards**. Use `SafeArea` for cutouts, a scrollable form for small windows, and `MediaQuery.viewInsetsOf(context).bottom` for custom keyboard-aware panels. Avoid applying the same inset twice.
-- **Foldables**. Use Flutter's `DisplayFeatureSubScreen` to select a region around a hinge, then measure that region with `useParentConstraints`. A breakpoint alone cannot locate a hinge.
+- **Localization**. Use directional padding and alignment. Test translated labels at 200% text size with a screen reader. See [foldable screens](#foldable-screens) for reading order across a hinge.
 - **Platform conventions**. Choose Material or Cupertino controls, pointer interactions, focus order and shortcuts in the app. Respect reduced motion with `MediaQuery.disableAnimationsOf(context)`. Use directional padding and alignment for right-to-left languages.
 
 ## Rebuilds and troubleshooting

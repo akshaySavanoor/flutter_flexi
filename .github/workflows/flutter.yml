@@ -27,6 +27,25 @@ jobs:
       - run: flutter analyze --no-pub lib test
       - run: flutter test --no-pub
 
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: dart pub get --enforce-lockfile
+        working-directory: tool/api
+      - run: dart analyze tool/api
+      - run: dart tool/api/check.dart
+      - run: dart tool/check_readme.dart
+      - run: flutter analyze --no-pub benchmark tool/check_readme.dart
+      - run: flutter test --no-pub --enable-vmservice -r expanded benchmark/layout_test.dart
+      - run: dart doc --output build/api
+      - run: flutter build web --release --no-pub --no-web-resources-cdn
+        working-directory: example
+
   example:
     runs-on: ubuntu-latest
     strategy:

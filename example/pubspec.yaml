@@ -17,6 +17,8 @@ dependencies:
   material_ui: ^1.14.0
 
 dev_dependencies:
+  flutter_localizations:
+    sdk: flutter
   leak_tracker_flutter_testing: ^3.0.10
   flutter_test:
     sdk: flutter

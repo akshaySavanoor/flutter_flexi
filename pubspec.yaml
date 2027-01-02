@@ -16,6 +16,7 @@ dependencies:
   tuple: ^2.0.2
 
 dev_dependencies:
+  vm_service: ">=11.10.0 <16.0.0"
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0

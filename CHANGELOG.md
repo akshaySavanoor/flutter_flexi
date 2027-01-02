@@ -2,12 +2,24 @@
 
 ## 1.4.0 (Unreleased)
 
+### Adaptive layouts
+
+- Use `FlexiDisplay` to lay out panes around a full-height hinge or a full-width fold. Each pane receives local measurements, insets and reading order.
+- Use `FlexiWindow` with a host-provided Flutter view for independent window sizing. Existing single-window apps keep their current setup.
+
+### Developer experience and accessibility
+
 - Use `Flexi.watch` to subscribe, `Flexi.read` for a snapshot and `Flexi.widthOf` or `Flexi.heightOf` for one axis. Existing `Flexi.of` calls retain their behavior.
 - Access sizing methods through `context.flexi`, including local card scaling.
 - Opt into `FlexiBreakpointStrategy.widthOnly` for consistent layout and navigation tiers across orientations. Try the switch in the example settings.
 - Keep hidden children mounted with `FlexiVisibility.maintainState`. Hidden children lose focus and their tickers pause.
 - `FlexiMotion` now returns zero durations when the platform disables animations.
 - Invalid design dimensions and breakpoint thresholds now produce descriptive errors in release builds. Missing configuration errors include setup guidance.
+
+### Testing and performance
+
+- Added automated checks for API changes, README examples, RTL layouts, large text, tap targets and window resizing.
+- Added a reproducible grid benchmark and post-collection heap checks to the repository.
 
 ## 1.3.2 (2026-12-31)
 
